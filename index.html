@@ -12,65 +12,72 @@
     }
   });
 </script><script data-bard-client-injected="true">(function(){'use strict';window.addEventListener("message",a=>{a.data&&a.data.type==="SUPPLEMENTAL_DATA_UPDATE"&&window.dispatchEvent(new CustomEvent("supplementaldataupdate",{detail:a.data.data}))});}).call(this);
-</script><script data-bard-client-injected="true">(function(){'use strict';var k=typeof Object.defineProperties=="function"?Object.defineProperty:function(a,b,d){if(a==Array.prototype||a==Object.prototype)return a;a[b]=d.value;return a};function m(a){a=["object"==typeof globalThis&&globalThis,a,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var b=0;b<a.length;++b){var d=a[b];if(d&&d.Math==Math)return d}throw Error("Cannot find global object");}var q=m(this);
-function r(a,b){if(b)a:{var d=q;a=a.split(".");for(var c=0;c<a.length-1;c++){var e=a[c];if(!(e in d))break a;d=d[e]}a=a[a.length-1];c=d[a];b=b(c);b!=c&&b!=null&&k(d,a,{configurable:!0,writable:!0,value:b})}}function t(a){function b(c){return a.next(c)}function d(c){return a.throw(c)}return new Promise(function(c,e){function f(g){g.done?c(g.value):Promise.resolve(g.value).then(b,d).then(f,e)}f(a.next())})}function u(a){return t(a())}
-r("Object.values",function(a){return a?a:function(b){var d=[],c;for(c in b)Object.prototype.hasOwnProperty.call(b,c)&&d.push(b[c]);return d}});r("Array.prototype.includes",function(a){return a?a:function(b,d){var c=this;c instanceof String&&(c=String(c));var e=c.length;d=d||0;for(d<0&&(d=Math.max(d+e,0));d<e;d++){var f=c[d];if(f===b||Object.is(f,b))return!0}return!1}});/*
+</script><script data-bard-client-injected="true">(function() {
+  const SCROLL_KEYS = new Set([
+    'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
+    ' ', 'Spacebar', 'PageUp', 'PageDown', 'Home', 'End',
+  ]);
+  const HORIZONTAL_KEYS = new Set(['ArrowLeft', 'ArrowRight']);
 
- MIT License
+  function isTextEntryTarget(target) {
+    if (!target) return false;
+    const tagName = target.tagName;
+    return tagName === 'INPUT' || tagName === 'TEXTAREA' ||
+        tagName === 'SELECT' || target.isContentEditable === true;
+  }
 
- Copyright (c) 2017-2023 W.Y.
+  // An element absorbs the key only if it both overflows on the axis being
+  // scrolled and is configured to scroll on that axis. The cheap dimension
+  // test runs first because getComputedStyle forces a style recalc, and this
+  // runs on every keypress. Each axis is read from its own longhand: the
+  // 'overflow' shorthand serializes as two values when the axes differ, which
+  // is the common 'overflow-x: hidden; overflow-y: auto' pane.
+  function canScroll(node, horizontal) {
+    const overflows = horizontal ? node.scrollWidth > node.clientWidth
+                                 : node.scrollHeight > node.clientHeight;
+    if (!overflows) return false;
+    const style = window.getComputedStyle(node);
+    const overflow = horizontal ? style.overflowX : style.overflowY;
+    return overflow === 'auto' || overflow === 'scroll';
+  }
 
- Permission is hereby granted, free of charge, to any person obtaining a copy
- of this software and associated documentation files (the "Software"), to deal
- in the Software without restriction, including without limitation the rights
- to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
- copies of the Software, and to permit persons to whom the Software is
- furnished to do so, subject to the following conditions:
+  // Walks up from the event target so nested scrollers keep their behavior.
+  // <body> is included because pages that pin the root height make it the
+  // scroll container.
+  function hasScrollableAncestor(target, horizontal) {
+    let node = target;
+    while (node && node !== document.documentElement) {
+      if (canScroll(node, horizontal)) return true;
+      node = node.parentElement;
+    }
+    return false;
+  }
 
- The above copyright notice and this permission notice shall be included in
- all copies or substantial portions of the Software.
+  function rootCanScroll(horizontal) {
+    const scroller = document.scrollingElement || document.documentElement;
+    if (!scroller) return false;
+    // Tolerate a pixel of rounding so subpixel layouts do not look scrollable.
+    return horizontal ? scroller.scrollWidth > window.innerWidth + 1
+                      : scroller.scrollHeight > window.innerHeight + 1;
+  }
 
- THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
- IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
- FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
- AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
- LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
- OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
- SOFTWARE.
+  window.addEventListener('keydown', function(event) {
+    if (!SCROLL_KEYS.has(event.key)) return;
+    if (event.defaultPrevented) return;
+    // Alt and Meta turn arrows into browser history navigation, and Ctrl is
+    // reserved for shortcuts, so none of them are scroll intent.
+    if (event.altKey || event.metaKey || event.ctrlKey) return;
 
-*/
-function v(a,b){var d=a.style;b.backgroundColor&&(d.backgroundColor=b.backgroundColor);b.width&&(d.width=`${b.width}px`);b.height&&(d.height=`${b.height}px`);var c=b.style;c!=null&&Object.keys(c).forEach(e=>{d[e]=c[e]})};var aa=(()=>{var a=0;return()=>{a+=1;return`u${`0000${(Math.random()*1679616<<0).toString(36)}`.slice(-4)}${a}`}})();function w(a){var b=[];for(let d=0,c=a.length;d<c;d++)b.push(a[d]);return b}let y=null;function z(a={}){return y?y:a.u?y=a.u:y=w(window.getComputedStyle(document.documentElement))}function A(a,b){return(a=(a.ownerDocument.defaultView||window).getComputedStyle(a).getPropertyValue(b))?parseFloat(a.replace("px","")):0}
-function B(a,b={}){var d;if(!(d=b.width)){d=A(a,"border-left-width");var c=A(a,"border-right-width");d=a.clientWidth+d+c}(b=b.height)||(b=A(a,"border-top-width"),c=A(a,"border-bottom-width"),b=a.clientHeight+b+c);return{width:d,height:b}}function C(a){return new Promise((b,d)=>{var c=new Image;c.onload=()=>{c.decode().then(()=>{requestAnimationFrame(()=>b(c))})};c.onerror=d;c.crossOrigin="anonymous";c.decoding="async";c.src=a})}
-function ba(a){return u(function*(){return Promise.resolve().then(()=>(new XMLSerializer).serializeToString(a)).then(encodeURIComponent).then(b=>`data:image/svg+xml;charset=utf-8,${b}`)})}
-function ca(a,b,d){return u(function*(){var c=document.createElementNS("http://www.w3.org/2000/svg","svg"),e=document.createElementNS("http://www.w3.org/2000/svg","foreignObject");c.setAttribute("width",`${b}`);c.setAttribute("height",`${d}`);c.setAttribute("viewBox",`0 0 ${b} ${d}`);e.setAttribute("width","100%");e.setAttribute("height","100%");e.setAttribute("x","0");e.setAttribute("y","0");e.setAttribute("externalResourcesRequired","true");c.appendChild(e);e.appendChild(a);return ba(c)})}
-var D=(a,b)=>{if(a instanceof b)return!0;a=Object.getPrototypeOf(a);return a===null?!1:a.constructor.name===b.name||D(a,b)};function da(a,b){return z(b).map(d=>{var c=a.getPropertyValue(d),e=a.getPropertyPriority(d);return`${d}: ${c}${e?" !important":""};`}).join(" ")}
-function E(a,b,d,c){a=window.getComputedStyle(a,d);var e=a.getPropertyValue("content");if(e!==""&&e!=="none"){var f=aa();try{b.className=`${b.className} ${f}`}catch(h){return}e=document.createElement("style");var g=e.appendChild;d=`.${f}:${d}`;a.cssText?(c=a.getPropertyValue("content"),c=`${a.cssText} content: '${c.replace(/'|"/g,"")}';`):c=da(a,c);g.call(e,document.createTextNode(`${d}{${c}}`));b.appendChild(e)}};function F(a){return a.search(/^(data:)/)!==-1}function G(a,b,d){return u(function*(){var c=yield fetch(a,b);if(c.status===404)throw Error(`Resource "${c.url}" not found`);var e=yield c.blob();return new Promise((f,g)=>{var h=new FileReader;h.onerror=g;h.onloadend=()=>{try{f(d({v:c,result:h.result}))}catch(l){g(l)}};h.readAsDataURL(e)})})}const H={};function ea(a,b,d){var c=a.replace(/\?.*/,"");d&&(c=a);/ttf|otf|eot|woff2?/i.test(c)&&(c=c.replace(/.*\//,""));return b?`[${b}]${c}`:c}
-function I(a,b,d){return u(function*(){var c=ea(a,b,d.F);if(H[c]!=null)return H[c];d.B&&(a+=(/\?/.test(a)?"&":"?")+(new Date).getTime());try{let f=yield G(a,d.l,({v:g,result:h})=>{b||(b=g.headers.get("Content-Type")||"");return h.split(/,/)[1]});var e=`data:${b};base64,${f}`}catch(f){e=d.o||""}return H[c]=e})};const J={R:"application/font-woff",S:"application/font-woff",O:"application/font-truetype",C:"application/vnd.ms-fontobject",J:"image/png",H:"image/jpeg",G:"image/jpeg",D:"image/gif",N:"image/tiff",M:"image/svg+xml",P:"image/webp"};function K(a){return(a=/\.([^./]*?)$/g.exec(a))?a[1]:""};function fa(a){return u(function*(){var b=a.toDataURL();return b==="data:,"?a.cloneNode(!1):C(b)})}function ha(a,b){return u(function*(){if(a.currentSrc){var d=document.createElement("canvas");let c=d.getContext("2d");d.width=a.clientWidth;d.height=a.clientHeight;c==null||c.drawImage(a,0,0,d.width,d.height);d=d.toDataURL();return C(d)}d=a.poster;d=yield I(d,J[K(d).toLowerCase()]||"",b);return C(d)})}
-function ia(a,b){return u(function*(){try{let d;if(a==null?0:(d=a.contentDocument)==null?0:d.body)return yield L(a.contentDocument.body,b,!0)}catch(d){}return a.cloneNode(!1)})}function ja(a,b){return u(function*(){return D(a,HTMLCanvasElement)?fa(a):D(a,HTMLVideoElement)?ha(a,b):D(a,HTMLIFrameElement)?ia(a,b):a.cloneNode(a.tagName!=null&&a.tagName.toUpperCase()==="SVG")})}
-function ka(a,b,d){return u(function*(){if(b.tagName!=null&&b.tagName.toUpperCase()==="SVG")return b;var c=[];if(a.tagName!=null&&a.tagName.toUpperCase()==="SLOT"&&a.assignedNodes)c=w(a.assignedNodes());else{let e;if(D(a,HTMLIFrameElement)&&((e=a.contentDocument)==null?0:e.body))c=w(a.contentDocument.body.childNodes);else{let f;c=w(((f=a.shadowRoot)!=null?f:a).childNodes)}}if(c.length===0||D(a,HTMLVideoElement))return b;yield c.reduce((e,f)=>e.then(()=>L(f,d)).then(g=>{g&&b.appendChild(g)}),Promise.resolve());
-return b})}function la(a,b,d){var c=b.style;if(c){var e=window.getComputedStyle(a);e.cssText?(c.cssText=e.cssText,c.transformOrigin=e.transformOrigin):z(d).forEach(f=>{var g=e.getPropertyValue(f);f==="font-size"&&g.endsWith("px")&&(g=`${Math.floor(parseFloat(g.substring(0,g.length-2)))-.1}px`);D(a,HTMLIFrameElement)&&f==="display"&&g==="inline"&&(g="block");f==="d"&&b.getAttribute("d")&&(g=`path(${b.getAttribute("d")})`);c.setProperty(f,g,e.getPropertyPriority(f))})}}
-function ma(a,b){D(a,HTMLSelectElement)&&(b=Array.from(b.children).find(d=>a.value===d.getAttribute("value")))&&b.setAttribute("selected","")}
-function na(a,b){return u(function*(){var d=a.querySelectorAll?a.querySelectorAll("use"):[];if(d.length===0)return a;var c={};for(var e=0;e<d.length;e++){var f=d[e].getAttribute("xlink:href");if(f){let g=document.querySelector(f);a.querySelector(f)||!g||c[f]||(c[f]=yield L(g,b,!0))}}d=Object.values(c);if(d.length){c=document.createElementNS("http://www.w3.org/1999/xhtml","svg");c.setAttribute("xmlns","http://www.w3.org/1999/xhtml");c.style.position="absolute";c.style.width="0";c.style.height="0";
-c.style.overflow="hidden";c.style.display="none";e=document.createElementNS("http://www.w3.org/1999/xhtml","defs");c.appendChild(e);for(f=0;f<d.length;f++)e.appendChild(d[f]);a.appendChild(c)}return a})}
-function L(a,b,d){return u(function*(){return d||!b.filter||b.filter(a)?Promise.resolve(a).then(c=>ja(c,b)).then(c=>ka(a,c,b)).then(c=>{D(c,Element)&&(la(a,c,b),E(a,c,":before",b),E(a,c,":after",b),D(a,HTMLTextAreaElement)&&(c.textContent=a.value),D(a,HTMLInputElement)&&c.setAttribute("value",a.value),ma(a,c));return c}).then(c=>na(c,b)):null})};const M=/url\((['"]?)([^'"]+?)\1\)/g,oa=/url\([^)]+\)\s*format\((["']?)([^"']+)\1\)/g,pa=/src:\s*(?:url\([^)]+\)\s*format\([^)]+\)[,;]\s*)+/g;function qa(a){var b=[];a.replace(M,(d,c,e)=>{b.push(e);return d});return b.filter(d=>!F(d))}
-function ra(a,b,d,c){return u(function*(){try{let e=d?(new URL(b,d||void 0)).toString():b,f;f=yield I(e,J[K(b).toLowerCase()]||"",c);return a.replace(new RegExp(`(url\\(['"]?)(${b.replace(/([.*+?^${}()|\[\]\/\\])/g,"\\$1")})(['"]?\\))`,"g"),`$1${f}$3`)}catch(e){}return a})}function sa(a,{K:b}){return b?a.replace(pa,d=>{for(;;){let [c,,e]=oa.exec(d)||[];if(!e)return"";if(e===b)return`src: ${c};`}}):a}
-function N(a,b,d){return u(function*(){if(a.search(M)===-1)return a;var c=sa(a,d);return qa(c).reduce((e,f)=>e.then(g=>ra(g,f,b,d)),Promise.resolve(c))})};function O(a,b,d){return u(function*(){var c,e=(c=b.style)==null?void 0:c.getPropertyValue(a);return e?(c=yield N(e,null,d),b.style.setProperty(a,c,b.style.getPropertyPriority(a)),!0):!1})}function ta(a,b){return u(function*(){(yield O("background",a,b))||(yield O("background-image",a,b));(yield O("mask",a,b))||(yield O("-webkit-mask",a,b))||(yield O("mask-image",a,b))||(yield O("-webkit-mask-image",a,b))})}
-function ua(a,b){return u(function*(){var d=D(a,HTMLImageElement);if(d&&!F(a.src)||D(a,SVGImageElement)&&!F(a.href.baseVal)){var c=d?a.src:a.href.baseVal,e=yield I(c,J[K(c).toLowerCase()]||"",b);yield new Promise((f,g)=>{a.onload=f;a.onerror=b.h?(...h)=>{try{f(b.h(...h))}catch(l){g(l)}}:g;a.decode&&(a.decode=f);a.loading==="lazy"&&(a.loading="eager");d?(a.srcset="",a.src=e):a.href.baseVal=e})}})}
-function va(a,b){return u(function*(){var d=w(a.childNodes).map(c=>P(c,b));yield Promise.all(d).then(()=>a)})}function P(a,b){return u(function*(){D(a,Element)&&(yield ta(a,b),yield ua(a,b),yield va(a,b))})};const Q={};function R(a){return u(function*(){var b=Q[a];if(b!=null)return b;b=yield(yield fetch(a)).text();b={url:a,cssText:b};return Q[a]=b})}function S(a,b){return u(function*(){var d=a.cssText,c=/url\(["']?([^"')]+)["']?\)/g,e=(d.match(/url\([^)]+\)/g)||[]).map(f=>u(function*(){var g=f.replace(c,"$1");g.startsWith("https://")||(g=(new URL(g,a.url)).href);return G(g,b.l,({result:h})=>{d=d.replace(f,`url(${h})`);return[f,h]})}));return Promise.all(e).then(()=>d)})}
-function T(a){if(a==null)return[];var b=[];a=a.replace(/(\/\*[\s\S]*?\*\/)/gi,"");for(var d=RegExp("((@.*?keyframes [\\s\\S]*?){([\\s\\S]*?}\\s*?)})","gi");;){var c=d.exec(a);if(c===null)break;b.push(c[0])}a=a.replace(d,"");d=/@import[\s\S]*?url\([^)]*\)[\s\S]*?;/gi;for(c=RegExp("((\\s*?(?:\\/\\*[\\s\\S]*?\\*\\/)?\\s*?@media[\\s\\S]*?){([\\s\\S]*?)}\\s*?})|(([\\s\\S]*?){([\\s\\S]*?)})","gi");;){let e=d.exec(a);if(e===null)if(e=c.exec(a),e===null)break;else d.lastIndex=c.lastIndex;else c.lastIndex=
-d.lastIndex;b.push(e[0])}return b}
-function wa(a,b){return u(function*(){var d=[],c=[];a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach((f,g)=>{if(f.type===CSSRule.IMPORT_RULE){let h=g+1;f=R(f.href).then(l=>S(l,b)).then(l=>T(l).forEach(p=>{try{e.insertRule(p,p.startsWith("@import")?h+=1:e.cssRules.length)}catch(x){}})).catch(()=>{});c.push(f)}})}catch(f){let g=a.find(h=>h.href==null)||document.styleSheets[0];e.href!=null&&c.push(R(e.href).then(h=>S(h,b)).then(h=>T(h).forEach(l=>{g.insertRule(l,g.cssRules.length)})).catch(()=>
-{}))}});return Promise.all(c).then(()=>{a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach(f=>{d.push(f)})}catch(f){}});return d})})}function xa(a){return a.filter(b=>b.type===CSSRule.FONT_FACE_RULE).filter(b=>b.style.getPropertyValue("src").search(M)!==-1)}function ya(a,b){return u(function*(){if(a.ownerDocument==null)throw Error("Provided element is not within a Document");var d=yield wa(w(a.ownerDocument.styleSheets),b);return xa(d)})}
-function za(a){function b(c){(c.style.fontFamily||getComputedStyle(c).fontFamily).split(",").forEach(e=>{d.add(e.trim().replace(/["']/g,""))});Array.from(c.children).forEach(e=>{e instanceof HTMLElement&&b(e)})}var d=new Set;b(a);return d}function Aa(a,b){return u(function*(){var d=yield ya(a,b),c=za(a);return(yield Promise.all(d.filter(e=>c.has(e.style.fontFamily.trim().replace(/["']/g,""))).map(e=>N(e.cssText,e.parentStyleSheet?e.parentStyleSheet.href:null,b)))).join("\n")})}
-function Ba(a,b){return u(function*(){var d=b.m!=null?b.m:b.A?null:yield Aa(a,b);if(d){let c=document.createElement("style");c.appendChild(document.createTextNode(d));a.firstChild?a.insertBefore(c,a.firstChild):a.appendChild(c)}})};function Ca(a,b={}){return u(function*(){var {width:d,height:c}=B(a,b),e=yield L(a,b,!0);yield Ba(e,b);yield P(e,b);v(e,b);return yield ca(e,d,c)})}
-function Da(a,b={}){return u(function*(){var {width:d,height:c}=B(a,b),e=yield Ca(a,b);e=yield C(e);var f=document.createElement("canvas"),g=f.getContext("2d"),h=b.I||window.devicePixelRatio||1,l=b.j||d,p=b.i||c;f.width=l*h;f.height=p*h;!b.L&&(f.width>16384||f.height>16384)&&(f.width>16384&&f.height>16384?f.width>f.height?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384):f.width>16384?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384));
-f.style.width=`${l}`;f.style.height=`${p}`;b.backgroundColor&&(g.fillStyle=b.backgroundColor,g.fillRect(0,0,f.width,f.height));g.drawImage(e,0,0,f.width,f.height);return f})}function Ea(a,b={}){return u(function*(){return(yield Da(a,b)).toDataURL()})};const Fa=["gemini.google.com","corp.google.com","proxy.googlers.com"];function V(a){a=Number(a.replace(/px$/,""));return Number.isFinite(a)?a:0}function W(){return document.body.querySelectorAll('[class*="animate"]').length>0}function X(a,b){var d=document.createElement("canvas");d.width=a;d.height=b;return d.toDataURL("image/png")}const Y=X(1,1);
-function Z(a,b){return u(function*(){var d=Math.max(b?b.width:a.offsetWidth,1),c=Math.max(b?b.height:a.offsetHeight,1),e=HTMLCanvasElement.prototype.toDataURL;b&&(HTMLCanvasElement.prototype.toDataURL=function(f,g){var h;if(h=this.isConnected&&a.contains(this)){{let n=this.getBoundingClientRect();if(n.width===0||n.height===0)h=!1;else if(window.getComputedStyle(this).position==="fixed")h=n.bottom>0&&n.top<b.height&&n.right>0&&n.left<b.width;else{h=a.getBoundingClientRect();var l=n.top-h.top,p=n.left-
-h.left,x=n.right-h.left;h=n.bottom-h.top>b.scrollTop&&l<b.scrollTop+b.height&&x>b.scrollLeft&&p<b.scrollLeft+b.width}}h=!h}return h?"data:,":e.call(this,f,g)});try{let f=window.getComputedStyle(a),g=b?`${V(f.marginTop)-b.scrollTop}px`:void 0,h=b?`${V(f.marginLeft)-b.scrollLeft}px`:void 0,l=`${Math.max(a.offsetWidth,d)}px`,p,x=`${Math.max(a.offsetHeight,c+((p=b==null?void 0:b.scrollTop)!=null?p:0))}px`;return yield Ea(a,Object.assign({},{width:d,height:c,j:d,i:c},b?{style:{width:l,height:x,marginTop:g,
-marginLeft:h,marginBlockStart:g,marginInlineStart:h}}:{},{A:!0,filter:n=>{if(n.tagName==="IMG"){let U=n.getAttribute("src");if(!U||U.trim()===""||n.style.display==="none")return!1}return!0},o:Y,h:()=>Y}))}catch(f){return X(d,c)}finally{HTMLCanvasElement.prototype.toDataURL=e}})}
-function Ga(){return u(function*(){var a=document.body.offsetWidth,b=document.body.offsetHeight,d=document.body.cloneNode(!0);d.querySelectorAll('[class*="animate"]').forEach(c=>{c.classList.remove(...Array.from(c.classList).filter(e=>e.startsWith("animate")))});d.style.width=`${a}px`;d.style.height=`${b}px`;return d})}
-function Ha(a){return u(function*(){var b={width:window.innerWidth||document.documentElement.clientWidth||document.body.offsetWidth,height:window.innerHeight||document.documentElement.clientHeight||document.body.offsetHeight,scrollTop:window.scrollY||document.documentElement.scrollTop||document.body.scrollTop||0,scrollLeft:window.scrollX||document.documentElement.scrollLeft||document.body.scrollLeft||0},d=document.body;if(W()){let c=yield Ga();d=c;document.body.appendChild(c)}b=yield Z(d,b);W()&&
-document.body.removeChild(d);window.parent.postMessage({type:"SEND_SCREENSHOT",image:b,topOffset:0},a.origin)})}function Ia(a){return u(function*(){var b={type:"SEND_SCREENSHOT_FOR_DATA_VISUALIZATION",image:yield Z(document.body),topOffset:0};window.parent.postMessage(b,a.origin)})}window.addEventListener("message",a=>u(function*(){if(Fa.some(d=>a.origin.includes(d))){var b=a.data;b&&(b.type==="MAKE_SCREENSHOT"&&(yield Ha(a)),b.type==="MAKE_SCREENSHOT_FOR_DATA_VISUALIZATION"&&(yield Ia(a)))}}));
+    const target = event.target;
+    if (isTextEntryTarget(target)) return;
+
+    // Anything that can still absorb the scroll gets to keep it.
+    const horizontal = HORIZONTAL_KEYS.has(event.key);
+    if (rootCanScroll(horizontal)) return;
+    if (hasScrollableAncestor(target, horizontal)) return;
+
+    event.preventDefault();
+  }, {capture: true, passive: false});
 })();</script><script data-bard-client-injected="true">
 let realOriginalGetUserMedia = null;
 if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
@@ -1181,7 +1188,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     }
   </style>
 </head>
-<body class="theme-light glove-mode">
+<body class="theme-light">
 
   <header class="app-header">
     <div class="container header-inner">
@@ -1252,7 +1259,9 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         </div>
 
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-          <button id="btn-glove-mode" type="button" onclick="toggleGloveMode()" class="glove-btn active">🧤 Režim pre rukavice: ZAP</button>
+          <button id="btn-glove-mode" type="button" onclick="toggleGloveMode()" class="glove-btn">
+            🧤 Režim pre rukavice: VYP
+          </button>
           <span id="network-status-pill" class="offline-pill">
             <span class="offline-dot"></span>
             <span id="network-status-text">Online / Offline · v7</span>
@@ -1341,23 +1350,13 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                 <div id="phase1-location-widget" class="phase1-locator-box">
                   <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
                     <span class="eyebrow" style="margin:0;">Fáza 1 · Výpočet vzdialenosti od sídla Divina (celé Slovensko)</span>
-                    <span id="phase1-geo-status" style="font-size:11px; font-weight:700; color:var(--text-muted);">Oščadnica: ~27 km → Pásmo 2 (15–30 km)</span>
+                    <span id="phase1-geo-status" style="font-size:11px; font-weight:700; color:var(--text-muted);">Zadajte obec alebo mesto na SR</span>
                   </div>
 
                   <div style="display:flex; flex-wrap:wrap; gap:8px;">
                     <div class="autocomplete-wrap">
                       <input id="phase1-place-input" type="text" autocomplete="off" oninput="onPhase1PlaceTyping(this.value)" onfocus="onPhase1PlaceTyping(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault(); closePlaceAutocomplete(); lookupSlovakPlaceDistance();}" placeholder="Začnite písať obec/mesto (napr. Rosina, Hliník, Bytča, Poprad...)" class="form-input" style="width:100%; font-size:13px; padding:8px 11px;">
-                      <div id="phase1-autocomplete-list" class="autocomplete-dropdown hidden">
-              <div class="autocomplete-item" onclick="selectAutocompletePlace('Oščadnica', 27)">
-                <strong>Oščadnica, okres Čadca</strong>
-                <span style="color:#B81D24; font-size:11px; font-weight:700;">~27 km</span>
-              </div>
-            
-              <div class="autocomplete-item" onclick="selectAutocompletePlace('Oščadnica', 29)">
-                <strong>Oščadnica, okres Čadca</strong>
-                <span style="color:#B81D24; font-size:11px; font-weight:700;">~29 km</span>
-              </div>
-            </div>
+                      <div id="phase1-autocomplete-list" class="autocomplete-dropdown hidden"></div>
                     </div>
                     <button type="button" onclick="closePlaceAutocomplete(); lookupSlovakPlaceDistance();" class="btn-primary" style="width:auto; padding:8px 14px; font-size:12px;">
                       Vypočítať pásmo
@@ -1495,7 +1494,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                 <span class="eyebrow" style="color:#059669; margin:0;">Interný prehľad marže a zisku (nezobrazuje sa klientovi)</span>
                 <button type="button" onclick="toggleProfitPanel()" style="border:none; background:transparent; color:#059669; font-size:11px; font-weight:800; cursor:pointer;">Zobraziť / skryť</button>
               </div>
-              <div id="profit-panel-body" class="" style="display:flex; flex-direction:column; gap:8px;">
+              <div id="profit-panel-body" class="hidden" style="display:flex; flex-direction:column; gap:8px;">
                 <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px;">
                   <div>
                     <label class="form-label" style="font-size:10px;">PHM / Doprava (€)</label>
@@ -1510,7 +1509,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                     <input id="cost-labor-input" type="number" min="0" step="1" value="0" oninput="renderTotalsOnly()" class="form-input" style="padding:6px 8px; font-size:12px;">
                   </div>
                 </div>
-                <div id="profit-summary-line" style="font-size:12px; font-weight:800; color:#065F46; display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; padding-top:6px; border-top:1px dashed #A7F3D0;"><span>Náklady spolu: 28,00 €</span><span style="color:#B81D24;">Čistý zisk (bez DPH): -28,00 € (0 %)</span></div>
+                <div id="profit-summary-line" style="font-size:12px; font-weight:800; color:#065F46; display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; padding-top:6px; border-top:1px dashed #A7F3D0;"><span>Náklady spolu: 25,00 €</span><span style="color:#B81D24;">Čistý zisk (bez DPH): -25,00 € (0 %)</span></div>
               </div>
             </div>
 
@@ -1606,8 +1605,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               <button type="button" onclick="setActiveTab('client')" class="btn-share btn-share-client">Otvoriť náhľad / protokol</button>
               <button type="button" onclick="openCompareModal()" class="btn-share" style="background:#FEF3C7; color:#92400E; border-color:#FDE68A;">Vytvoriť 3 varianty z ponuky</button>
               <button type="button" onclick="copySummaryToClipboard('client')" class="btn-share btn-share-copy">Kopírovať do schránky</button>
-              <a id="share-whatsapp-link" href="https://wa.me/?text=ProfiPotrubie%20%E2%80%93%20Cenov%C3%A1%20ponuka%20(B2C%20%C2%B7%20s%20DPH)%0AZ%C3%A1kazka%3A%20Z%C3%A1kazka%20(k%C3%B3pia)%0A---%0A---%0ASPOLU%20(s%20DPH)%3A%200%2C00%20%E2%82%AC%0AKontakt%3A%20%2B421%20948%20857%20557%20%C2%B7%20www.profipotrubie.sk" target="_blank" rel="noopener noreferrer" class="btn-share btn-share-wa">Poslať cez WhatsApp</a>
-              <a id="share-sms-link" href="sms:?body=ProfiPotrubie%20%E2%80%93%20Cenov%C3%A1%20ponuka%20(B2C%20%C2%B7%20s%20DPH)%0AZ%C3%A1kazka%3A%20Z%C3%A1kazka%20(k%C3%B3pia)%0A---%0A---%0ASPOLU%20(s%20DPH)%3A%200%2C00%20%E2%82%AC%0AKontakt%3A%20%2B421%20948%20857%20557%20%C2%B7%20www.profipotrubie.sk" class="btn-share btn-share-sms">Poslať cez SMS</a>
+              <a id="share-whatsapp-link" href="https://wa.me/?text=ProfiPotrubie%20%E2%80%93%20Cenov%C3%A1%20ponuka%20(B2C%20%C2%B7%20s%20DPH)%0A---%0A---%0ASPOLU%20(s%20DPH)%3A%200%2C00%20%E2%82%AC%0AKontakt%3A%20%2B421%20948%20857%20557%20%C2%B7%20www.profipotrubie.sk" target="_blank" rel="noopener noreferrer" class="btn-share btn-share-wa">Poslať cez WhatsApp</a>
+              <a id="share-sms-link" href="sms:?body=ProfiPotrubie%20%E2%80%93%20Cenov%C3%A1%20ponuka%20(B2C%20%C2%B7%20s%20DPH)%0A---%0A---%0ASPOLU%20(s%20DPH)%3A%200%2C00%20%E2%82%AC%0AKontakt%3A%20%2B421%20948%20857%20557%20%C2%B7%20www.profipotrubie.sk" class="btn-share btn-share-sms">Poslať cez SMS</a>
               <a id="share-wa-review" href="https://wa.me/?text=%C4%8Eakujeme%20za%20d%C3%B4veru!%20Ak%20ste%20boli%20s%20pr%C3%A1cou%20ProfiPotrubie%20spokojn%C3%AD%2C%20ve%C4%BEmi%20n%C3%A1m%20pom%C3%B4%C5%BEe%20kr%C3%A1tke%20hodnotenie%20tu%3A%20https%3A%2F%2Fwww.profipotrubie.sk" target="_blank" rel="noopener noreferrer" class="btn-share btn-share-review">⭐ Google recenzia</a>
               <button type="button" onclick="nativeShareSummary()" class="btn-share btn-share-sms" style="grid-column:1 / -1;">📤 Zdieľať z mobilu</button>
             </div>
@@ -1620,7 +1619,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     </section>
 
     <!-- POHĽAD B: UKÁŽKA PRE ZÁKAZNÍKA A PROTOKOL -->
-    <section id="view-client" class="client-wrap hidden">
+    <section id="view-client" class="hidden client-wrap">
       <div class="no-print client-lock-bar">
         <div style="font-size:12px;">
           <strong id="client-lock-status-title">Režim odovzdania mobilu zákazníkovi (klientsky zámok)</strong>
@@ -1645,7 +1644,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               <div id="client-view-date" style="font-size:12px; color:#CBD5E1; margin-top:6px;">Dátum: 24. 12. 2026</div>
             </div>
           </div>
-          <div id="client-view-job-title" class="" style="margin-top:14px; padding-top:12px; border-top:1px solid #334155; font-size:14px; font-weight:700; color:#FECACA;">Zákazka: Zákazka (kópia)</div>
+          <div id="client-view-job-title" class="hidden" style="margin-top:14px; padding-top:12px; border-top:1px solid #334155; font-size:14px; font-weight:700; color:#FECACA;"></div>
           <div id="client-view-meta-details" class="hidden" style="margin-top:6px; font-size:12px; color:#E2E8F0; line-height:1.5;"></div>
         </div>
 
@@ -1667,7 +1666,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                 <option value="3">Trieda 3 (ČERVENÁ) – Havarijný stav (prasklina/prepad)</option>
               </select>
             </div>
-            <div id="severity-badge-display"><span class="traffic-pill traffic-3"><span class="traffic-dot dot-red"></span>Trieda 3 (EN 13508-2) · Prasklina / prepadnuté potrubie – nutná okamžitá sanácia Packer/CIPP</span></div>
+            <div id="severity-badge-display"><span class="traffic-pill traffic-2"><span class="traffic-dot dot-yellow"></span>Trieda 2 (EN 13508-2) · Korene / tukové nánosy / posunutý spoj – odporúčaná údržba do 6–12 mes.</span></div>
           </div>
 
           <div class="pp-subbox print-avoid">
@@ -1701,7 +1700,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:10px; margin-top:12px; font-size:12px;">
               <div><strong>Platnosť záruky do:</strong><br><span id="warranty-valid-until">24.12.2036</span></div>
               <div><strong>Životnosť rukávu CIPP/Packer:</strong><br>min. 50 rokov (EN standard)</div>
-              <div><strong>Odporúčaná kontrola:</strong><br><span id="warranty-next-check">24.6.2027</span></div>
+              <div><strong>Odporúčaná kontrola:</strong><br><span id="warranty-next-check">24.12.2027</span></div>
             </div>
           </div>
 
@@ -1732,7 +1731,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               <button type="button" onclick="toggleIbanEditor()" class="no-print btn-ghost" style="padding:5px 10px; font-size:11px;">Nastaviť IBAN / príjemcu</button>
             </div>
 
-            <div id="iban-editor-box" class="no-print hidden" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:8px; padding:10px; border-radius:10px; background:var(--bg-surface); border:1px solid var(--border-main);">
+            <div id="iban-editor-box" class="hidden no-print" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:8px; padding:10px; border-radius:10px; background:var(--bg-surface); border:1px solid var(--border-main);">
               <div>
                 <label class="form-label" style="font-size:10px;">IBAN účtu (SK...)</label>
                 <input id="qr-iban-input" type="text" placeholder="SK00 0000 0000 0000 0000 0000" oninput="savePaymentSettings()" class="form-input" style="font-size:12px; padding:7px 9px;">
@@ -1772,7 +1771,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                 <span class="eyebrow">Odovzdávací záznam zo zásahu</span>
                 <div style="font-size:14px; font-weight:800;">Stav potrubia po ukončení prác a potvrdenie klienta</div>
               </div>
-              <span id="protocol-number-badge" style="padding:4px 10px; border-radius:8px; font-size:11px; font-weight:800; background:var(--bg-surface); border:1px solid var(--border-strong);">Č. protokolu: PP-2026-002</span>
+              <span id="protocol-number-badge" style="padding:4px 10px; border-radius:8px; font-size:11px; font-weight:800; background:var(--bg-surface); border:1px solid var(--border-strong);">Č. protokolu: PP-2026-001</span>
             </div>
 
             <!-- Schematická os potrubia -->
@@ -1803,7 +1802,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                   <input id="pipe-end-input" type="text" value="Uličná šachta" oninput="updatePipeDiagram()" class="form-input" style="font-size:12px; padding:6px 8px;">
                 </div>
               </div>
-              <div id="pipe-diagram-svg-wrap" style="width:100%; overflow-x:auto;"><svg viewBox="0 0 700 130" width="100%" style="min-width:480px;display:block;"><rect width="700" height="130" rx="10" fill="#F8FAFC"></rect><line x1="70" y1="68" x2="630" y2="68" stroke="#CBD5E1" stroke-width="14" stroke-linecap="round"></line><line x1="70" y1="68" x2="402" y2="68" stroke="#B81D24" stroke-width="6" stroke-linecap="round"></line><circle cx="70" cy="68" r="9" fill="#0F172A"></circle><text x="70" y="98" text-anchor="middle" font-size="11" font-weight="800" fill="#0F172A">0,0 m</text><text x="70" y="114" text-anchor="middle" font-size="10" fill="#475569">Revízny otvor / WC</text><circle cx="402" cy="68" r="10" fill="#B81D24" stroke="#FFF" stroke-width="2"></circle><rect x="292" y="8" width="220" height="24" rx="6" fill="#FEF2F2" stroke="#FECACA"></rect><text x="402" y="24" text-anchor="middle" font-size="11" font-weight="800" fill="#B81D24">8 m · Nános tuku / korene (DN 110)</text><rect x="621" y="59" width="18" height="18" rx="3" fill="#0F172A"></rect><text x="630" y="98" text-anchor="middle" font-size="11" font-weight="800" fill="#0F172A">13,5 m</text><text x="630" y="114" text-anchor="middle" font-size="10" fill="#475569">Uličná šachta</text></svg></div>
+              <div id="pipe-diagram-svg-wrap" style="width:100%; overflow-x:auto;"><svg viewBox="0 0 700 130" width="100%" style="min-width:480px;display:block;"><rect width="700" height="130" rx="10" fill="#F8FAFC"></rect><line x1="70" y1="68" x2="630" y2="68" stroke="#CBD5E1" stroke-width="14" stroke-linecap="round"></line><line x1="70" y1="68" x2="410" y2="68" stroke="#B81D24" stroke-width="6" stroke-linecap="round"></line><circle cx="70" cy="68" r="9" fill="#0F172A"></circle><text x="70" y="98" text-anchor="middle" font-size="11" font-weight="800" fill="#0F172A">0,0 m</text><text x="70" y="114" text-anchor="middle" font-size="10" fill="#475569">Revízny otvor / WC</text><circle cx="410" cy="68" r="10" fill="#B81D24" stroke="#FFF" stroke-width="2"></circle><rect x="300" y="8" width="220" height="24" rx="6" fill="#FEF2F2" stroke="#FECACA"></rect><text x="410" y="24" text-anchor="middle" font-size="11" font-weight="800" fill="#B81D24">8,5 m · Nános tuku / korene (DN 110)</text><rect x="621" y="59" width="18" height="18" rx="3" fill="#0F172A"></rect><text x="630" y="98" text-anchor="middle" font-size="11" font-weight="800" fill="#0F172A">14 m</text><text x="630" y="114" text-anchor="middle" font-size="10" fill="#475569">Uličná šachta</text></svg></div>
             </div>
 
             <!-- Satelitný zákres trasy kanalizácie (Google Maps podklad) -->
@@ -1823,11 +1822,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               </div>
 
               <div class="no-print" style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
-                <button type="button" id="sat-tool-line" onclick="setSatTool('line')" class="sat-tool-btn">— Žltá čiara</button>
+                <button type="button" id="sat-tool-line" onclick="setSatTool('line')" class="sat-tool-btn active">— Žltá čiara</button>
                 <button type="button" id="sat-tool-dash" onclick="setSatTool('dash')" class="sat-tool-btn">-- Prerušovaná</button>
                 <button type="button" id="sat-tool-arrow" onclick="setSatTool('arrow')" class="sat-tool-btn">→ Šípka toku</button>
                 <button type="button" id="sat-tool-manhole" onclick="setSatTool('manhole')" class="sat-tool-btn">◉ Šachta / RO</button>
-                <button type="button" id="sat-tool-defect" onclick="setSatTool('defect')" class="sat-tool-btn active">! Porucha</button>
+                <button type="button" id="sat-tool-defect" onclick="setSatTool('defect')" class="sat-tool-btn">! Porucha</button>
                 <input id="sat-marker-label" type="text" value="Šachta DN 400" placeholder="Popis značky" class="form-input" style="width:140px; padding:5px 8px; font-size:11px;">
                 <button type="button" onclick="satUndo()" class="btn-ghost" style="padding:5px 9px; font-size:11px;">↩ Späť</button>
                 <button type="button" onclick="satClearShapes()" class="btn-ghost" style="padding:5px 9px; font-size:11px;">Vymazať zákres</button>
@@ -1836,7 +1835,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               </div>
 
               <div class="sat-canvas-wrap">
-                <canvas id="sat-canvas" width="900" height="460" class="sat-canvas" data-ready="1"></canvas>
+                <canvas id="sat-canvas" width="900" height="460" class="sat-canvas"></canvas>
               </div>
               <div style="font-size:11px; color:var(--text-muted);">
                 Legenda: <strong style="color:#CA8A04;">—</strong> Trasa potrubia &nbsp;·&nbsp; <strong style="color:#CA8A04;">--</strong> Predpokladaná trasa &nbsp;·&nbsp; <strong style="color:#CA8A04;">→</strong> Smer odtoku &nbsp;·&nbsp; <strong style="color:#CA8A04;">◉</strong> Šachta / RO &nbsp;·&nbsp; <strong style="color:#DC2626;">!</strong> Porucha
@@ -1899,14 +1898,14 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                   <span class="label-tiny" style="margin:0;">Podpis zákazníka / objednávateľa</span>
                   <button type="button" onclick="clearSignaturePad('sig-client')" class="no-print" style="border:none; background:transparent; color:#B81D24; font-size:11px; font-weight:800; cursor:pointer;">Vymazať</button>
                 </div>
-                <div class="sig-pad-wrap"><canvas id="sig-client" class="sig-canvas" data-sig-ready="1" width="764" height="220"></canvas></div>
+                <div class="sig-pad-wrap"><canvas id="sig-client" class="sig-canvas"></canvas></div>
               </div>
               <div>
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
                   <span class="label-tiny" style="margin:0;">Podpis technika ProfiPotrubie</span>
                   <button type="button" onclick="clearSignaturePad('sig-tech')" class="no-print" style="border:none; background:transparent; color:#B81D24; font-size:11px; font-weight:800; cursor:pointer;">Vymazať</button>
                 </div>
-                <div class="sig-pad-wrap"><canvas id="sig-tech" class="sig-canvas" data-sig-ready="1" width="764" height="220"></canvas></div>
+                <div class="sig-pad-wrap"><canvas id="sig-tech" class="sig-canvas"></canvas></div>
               </div>
             </div>
           </div>
@@ -1926,7 +1925,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     </section>
 
     <!-- POHĽAD C: KOMPLETNÝ CENNÍK -->
-    <section id="view-full" class="section-stack hidden">
+    <section id="view-full" class="hidden section-stack">
       <div class="pp-card card-pad" style="display:flex; flex-direction:column; gap:12px;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
           <div>
@@ -1946,7 +1945,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           <button type="button" onclick="copyCatalogBackupJson()" class="btn-ghost">Kopírovať zálohu</button>
           <button type="button" onclick="openRestoreBackupModal()" class="btn-ghost">Obnoviť zo zálohy</button>
         </div>
-        <div id="edit-banner-full" class="edit-mode-banner no-print hidden">
+        <div id="edit-banner-full" class="hidden edit-mode-banner no-print">
           <span>Režim ručnej úpravy cien je zapnutý – zmenené sumy sa okamžite ukladajú do telefónu a prenášajú aj do kalkulačky.</span>
           <button type="button" onclick="togglePriceEditMode()" class="btn-primary" style="width:auto; padding:6px 12px; font-size:12px;">Hotovo (uložiť)</button>
         </div>
@@ -1955,7 +1954,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     </section>
 
     <!-- POHĽAD D: WEB CENNÍK -->
-    <section id="view-web" class="section-stack hidden">
+    <section id="view-web" class="hidden section-stack">
       <div class="pp-card">
         <div class="web-hero">
           <span style="display:inline-block; padding:4px 12px; border-radius:999px; font-size:11px; font-weight:800; text-transform:uppercase; background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.28);">
@@ -1994,7 +1993,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               <button type="button" onclick="resetCustomCatalog()" class="btn-ghost">Obnoviť pôvodné ceny</button>
             </div>
           </div>
-          <div id="edit-banner-web" class="edit-mode-banner no-print hidden">
+          <div id="edit-banner-web" class="hidden edit-mode-banner no-print">
             <span>Režim ručnej úpravy cien je zapnutý – zmeny sa uložia pre aktuálny režim (B2C / B2B) a ihneď aktualizujú aj kalkulačku.</span>
             <button type="button" onclick="togglePriceEditMode()" class="btn-primary" style="width:auto; padding:6px 12px; font-size:12px;">Hotovo (uložiť)</button>
           </div>
@@ -2005,7 +2004,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     </section>
 
     <!-- POHĽAD F: TECHNICKÉ NÁSTROJE (SPÁD, OBJEM, ŽIVICA A+B) -->
-    <section id="view-tools" class="section-stack hidden">
+    <section id="view-tools" class="hidden section-stack">
       <div class="cards-2">
         <div class="pp-card card-pad" style="display:flex; flex-direction:column; gap:12px;">
           <div>
@@ -2035,10 +2034,10 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           </div>
           <div id="slope-result-box" class="pp-subbox">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:6px;">
-            <strong style="font-size:14px;">Vypočítaný spád: 1,95 %</strong>
+            <strong style="font-size:14px;">Vypočítaný spád: 2,00 %</strong>
             <span class="traffic-pill traffic-1">✓ V norme</span>
           </div>
-          <div style="font-size:12px;color:var(--text-muted);">Vnútorný objem trasy (10.5 m, DN 125): <strong>128,9 litrov</strong></div>
+          <div style="font-size:12px;color:var(--text-muted);">Vnútorný objem trasy (10 m, DN 100): <strong>78,5 litrov</strong></div>
         </div>
         </div>
 
@@ -2061,9 +2060,9 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             </div>
           </div>
           <div id="resin-result-box" class="resin-box">
-          <div style="font-size:12px;font-weight:800;color:#1E40AF;margin-bottom:4px;">Odporúčané množstvo živice (CIPP, DN 125, 3 m):</div>
-          <div style="font-size:20px;font-weight:900;color:#1E3A8A;">Spolu: 10,50 kg</div>
-          <div style="font-size:12px;margin-top:6px;"><strong>Zložka A (živica):</strong> 7000 g &nbsp;·&nbsp; <strong>Zložka B (tvrdidlo):</strong> 3500 g</div>
+          <div style="font-size:12px;font-weight:800;color:#1E40AF;margin-bottom:4px;">Odporúčané množstvo živice (PACKER, DN 100, 1.5 m):</div>
+          <div style="font-size:20px;font-weight:900;color:#1E3A8A;">Spolu: 2,25 kg</div>
+          <div style="font-size:12px;margin-top:6px;"><strong>Zložka A (živica):</strong> 1500 g &nbsp;·&nbsp; <strong>Zložka B (tvrdidlo):</strong> 750 g</div>
         </div>
           <div style="font-size:11px; color:var(--text-muted);">* Uvedené hodnoty sú orientačné pre štandardný 2-zložkový epoxid (pomer 2:1). Vždy sa riaďte technickým listom výrobcu živice.</div>
         </div>
@@ -2071,7 +2070,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     </section>
 
     <!-- POHĽAD E: SPRIEVODCA B2C / B2B -->
-    <section id="view-guide" class="section-stack hidden">
+    <section id="view-guide" class="hidden section-stack">
       <div class="pp-card">
         <div class="web-hero" style="padding:22px 24px;">
           <span style="font-size:11px; font-weight:800; text-transform:uppercase; color:#FEE2E2;">Praktický sprievodca pre zákazníkov aj technikov</span>
@@ -2134,27 +2133,9 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       <div class="pp-subbox" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:14px;">
         <label style="font-size:12px; font-weight:700;">Dĺžka úseku (bm):</label>
         <input id="compare-meters-input" type="number" min="1" step="1" value="10" oninput="renderCompareCards()" class="form-input" style="width:90px; padding:6px 10px;">
-        <span id="compare-context-hint" style="font-size:12px; font-weight:700; color:#B81D24;">B2C WC / domová prípojka (DN 70–200)</span>
+        <span id="compare-context-hint" style="font-size:12px; font-weight:700; color:#B81D24;"></span>
       </div>
-      <div id="compare-cards-grid" class="cards-3">
-        <div class="pp-subbox" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
-          <div><span class="eyebrow">1. Variant · Základný</span><div style="font-size:13px;font-weight:700;margin-top:6px;">Struna (10 bm) – rýchle uvoľnenie zátky</div></div>
-          <div><div style="font-size:22px;font-weight:800;color:var(--text-main);margin-bottom:8px;">140,00 €</div>
-          <button type="button" onclick="applyCompareVariant(1)" class="btn-dark" style="width:100%;">Použiť tento variant</button></div>
-        </div>
-      
-        <div class="pp-subbox" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;border:2px solid #B81D24;">
-          <div><span class="eyebrow">2. Variant · Odporúčaný Picote</span><div style="font-size:13px;font-weight:700;margin-top:6px;">Frézovanie Picote (10 bm) – 100 % priemer</div></div>
-          <div><div style="font-size:22px;font-weight:800;color:#B81D24;margin-bottom:8px;">240,00 €</div>
-          <button type="button" onclick="applyCompareVariant(2)" class="btn-primary" style="width:100%;">Použiť tento variant</button></div>
-        </div>
-      
-        <div class="pp-subbox" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
-          <div><span class="eyebrow">3. Variant · Kompletný + Kamera</span><div style="font-size:13px;font-weight:700;margin-top:6px;">Picote + Hydro (-15 %) + Kamera (-50 %)</div></div>
-          <div><div style="font-size:22px;font-weight:800;color:var(--text-main);margin-bottom:8px;">424,00 €</div>
-          <button type="button" onclick="applyCompareVariant(3)" class="btn-dark" style="width:100%;">Použiť tento variant</button></div>
-        </div>
-      </div>
+      <div id="compare-cards-grid" class="cards-3"></div>
     </div>
   </div>
 
@@ -2165,7 +2146,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         <h3 id="pin-modal-title" style="margin:0; font-size:18px; font-weight:800;">Nastavenie PIN kódu</h3>
         <button type="button" onclick="closePinModal()" class="btn-remove">×</button>
       </div>
-      <p id="pin-modal-desc" style="margin:0 0 12px 0; font-size:12px; color:var(--text-muted);">Zmeňte PIN kód používaný na zamknutie klientskeho režimu.</p>
+      <p id="pin-modal-desc" style="margin:0 0 12px 0; font-size:12px; color:var(--text-muted);"></p>
       <div id="pin-unlock-section" class="hidden" style="display:flex; flex-direction:column; gap:10px;">
         <input id="pin-unlock-input" type="password" inputmode="numeric" maxlength="6" placeholder="Zadajte PIN (predvolený: 1234)" onkeydown="if(event.key==='Enter'){event.preventDefault(); submitPinUnlock();}" class="form-input" style="text-align:center; font-size:18px; letter-spacing:0.25em;">
         <button type="button" onclick="submitPinUnlock()" class="btn-primary">Odomknúť kalkulačku</button>
@@ -2207,9 +2188,9 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     </div>
   </div>
 
-  <div id="global-toast" class="toast-notice no-print hidden">
+  <div id="global-toast" class="toast-notice hidden no-print">
     <span style="width:8px; height:8px; border-radius:999px; background:#10B981; display:inline-block;"></span>
-    <span id="global-toast-text">Košík vyprázdnený</span>
+    <span id="global-toast-text">Hotovo</span>
   </div>
 
   <script>
@@ -3194,27 +3175,53 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     function initSatelliteCanvas() {
       const c = document.getElementById('sat-canvas'); if (!c || c.dataset.ready) return;
       c.dataset.ready = '1';
+      c.style.touchAction = 'none';
+      const getClientXY = e => {
+        if (e.touches && e.touches.length) return { cx: e.touches[0].clientX, cy: e.touches[0].clientY };
+        if (e.changedTouches && e.changedTouches.length) return { cx: e.changedTouches[0].clientX, cy: e.changedTouches[0].clientY };
+        return { cx: e.clientX, cy: e.clientY };
+      };
       const pos = e => {
         const r = c.getBoundingClientRect();
-        const cx = e.touches && e.touches[0] ? e.touches[0].clientX : (e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientX : e.clientX);
-        const cy = e.touches && e.touches[0] ? e.touches[0].clientY : (e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientY : e.clientY);
+        if (!r.width || !r.height) return { x: 0, y: 0 };
+        const { cx, cy } = getClientXY(e);
         return { x: (cx - r.left) * (c.width / r.width), y: (cy - r.top) * (c.height / r.height) };
       };
       const start = e => {
-        e.preventDefault(); const p = pos(e);
+        if (e.cancelable) e.preventDefault();
+        if (e.pointerId !== undefined && c.setPointerCapture) {
+          try { c.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+        const p = pos(e);
         if (satTool === 'manhole' || satTool === 'defect') {
           satShapes.push({ type: satTool, x: p.x, y: p.y, label: document.getElementById('sat-marker-label')?.value || '' });
           drawSatelliteCanvas();
         } else { satDragStart = p; satDragCurrent = p; }
       };
-      const move = e => { if (!satDragStart) return; e.preventDefault(); satDragCurrent = pos(e); drawSatelliteCanvas(); };
+      const move = e => {
+        if (!satDragStart) return;
+        if (e.cancelable) e.preventDefault();
+        satDragCurrent = pos(e);
+        drawSatelliteCanvas();
+      };
       const end = e => {
         if (!satDragStart) return;
+        if (e.cancelable) e.preventDefault();
+        if (e.pointerId !== undefined && c.releasePointerCapture) {
+          try { c.releasePointerCapture(e.pointerId); } catch (_) {}
+        }
         const p = satDragCurrent || pos(e);
         satShapes.push({ type: satTool, x1: satDragStart.x, y1: satDragStart.y, x2: p.x, y2: p.y });
         satDragStart = null; satDragCurrent = null; drawSatelliteCanvas();
       };
-      c.addEventListener('pointerdown', start); c.addEventListener('pointermove', move); c.addEventListener('pointerup', end); c.addEventListener('pointercancel', end);
+      c.addEventListener('pointerdown', start, { passive: false });
+      c.addEventListener('pointermove', move, { passive: false });
+      c.addEventListener('pointerup', end, { passive: false });
+      c.addEventListener('pointercancel', end, { passive: false });
+      c.addEventListener('touchstart', start, { passive: false });
+      c.addEventListener('touchmove', move, { passive: false });
+      c.addEventListener('touchend', end, { passive: false });
+      c.addEventListener('touchcancel', end, { passive: false });
       drawSatelliteCanvas();
     }
 
@@ -3329,14 +3336,70 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     }
 
     function initSignaturePad(id) {
-      const c = document.getElementById(id); if (!c || c.dataset.sigReady) return;
-      c.dataset.sigReady = '1'; const ctx = c.getContext('2d');
-      const resize = () => { const r = c.getBoundingClientRect(); if (r.width > 0) { c.width = Math.round(r.width * 2); c.height = Math.round(r.height * 2); ctx.setTransform(2,0,0,2,0,0); ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.strokeStyle = '#0F172A'; } };
-      resize(); let draw = false;
-      const gp = e => { const r = c.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
-      c.addEventListener('pointerdown', e => { e.preventDefault(); draw = true; const p = gp(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
-      c.addEventListener('pointermove', e => { if (!draw) return; e.preventDefault(); const p = gp(e); ctx.lineTo(p.x, p.y); ctx.stroke(); });
-      c.addEventListener('pointerup', () => { draw = false; }); c.addEventListener('pointercancel', () => { draw = false; });
+      const c = document.getElementById(id); if (!c) return;
+      const ctx = c.getContext('2d');
+      const resize = () => {
+        const r = c.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0 && c.width !== Math.round(r.width * 2)) {
+          const prev = c.width > 0 && c.height > 0 ? c.toDataURL() : null;
+          c.width = Math.round(r.width * 2);
+          c.height = Math.round(r.height * 2);
+          ctx.setTransform(2, 0, 0, 2, 0, 0);
+          ctx.lineWidth = 2.4;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.strokeStyle = '#0F172A';
+          if (prev) {
+            const img = new Image();
+            img.onload = () => ctx.drawImage(img, 0, 0, r.width, r.height);
+            img.src = prev;
+          }
+        }
+      };
+      resize();
+      if (c.dataset.sigReady) return;
+      c.dataset.sigReady = '1';
+      c.style.touchAction = 'none';
+      let draw = false;
+      const gp = e => {
+        const r = c.getBoundingClientRect();
+        const cx = e.touches && e.touches.length ? e.touches[0].clientX : (e.changedTouches && e.changedTouches.length ? e.changedTouches[0].clientX : e.clientX);
+        const cy = e.touches && e.touches.length ? e.touches[0].clientY : (e.changedTouches && e.changedTouches.length ? e.changedTouches[0].clientY : e.clientY);
+        return { x: cx - r.left, y: cy - r.top };
+      };
+      const start = e => {
+        if (e.cancelable) e.preventDefault();
+        resize();
+        if (e.pointerId !== undefined && c.setPointerCapture) {
+          try { c.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+        draw = true;
+        const p = gp(e);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+      };
+      const move = e => {
+        if (!draw) return;
+        if (e.cancelable) e.preventDefault();
+        const p = gp(e);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      };
+      const end = e => {
+        if (!draw) return;
+        if (e.pointerId !== undefined && c.releasePointerCapture) {
+          try { c.releasePointerCapture(e.pointerId); } catch (_) {}
+        }
+        draw = false;
+      };
+      c.addEventListener('pointerdown', start, { passive: false });
+      c.addEventListener('pointermove', move, { passive: false });
+      c.addEventListener('pointerup', end, { passive: false });
+      c.addEventListener('pointercancel', end, { passive: false });
+      c.addEventListener('touchstart', start, { passive: false });
+      c.addEventListener('touchmove', move, { passive: false });
+      c.addEventListener('touchend', end, { passive: false });
+      c.addEventListener('touchcancel', end, { passive: false });
     }
     function clearSignaturePad(id) { const c = document.getElementById(id); if (c) c.getContext('2d').clearRect(0,0,c.width,c.height); }
 
