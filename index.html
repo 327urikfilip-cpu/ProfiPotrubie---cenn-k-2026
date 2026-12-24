@@ -2021,6 +2021,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                 <option value="150">DN 150 / 160</option>
                 <option value="200">DN 200</option>
                 <option value="300">DN 300</option>
+                <option value="400">DN 400</option>
               </select>
             </div>
             <div>
@@ -2718,6 +2719,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       if (dist > 50) { targetId = `${prefix}_p1_km`; zoneLabel = `Doprava nad 50 km (${dist} km)`; }
       else if (dist > 30) { targetId = `${prefix}_p1_z3`; zoneLabel = 'Pásmo 3 (30–50 km)'; }
       else if (dist > 15) { targetId = `${prefix}_p1_z2`; zoneLabel = 'Pásmo 2 (15–30 km)'; }
+      if (appState.builderPhase !== 1) selectBuilderPhase(1);
       const sel = document.getElementById('builder-item-select');
       if (sel) { sel.value = targetId; renderBuilderControls(); }
       if (dist > 50) {
@@ -2726,6 +2728,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       }
       const status = document.getElementById('phase1-geo-status');
       if (status) status.textContent = `${label || 'Lokalita'}: ~${dist} km → ${zoneLabel}`;
+      showQuickToast(`Vybrané: ${zoneLabel}`);
     }
 
     function populateBuilderSelect(q) {
