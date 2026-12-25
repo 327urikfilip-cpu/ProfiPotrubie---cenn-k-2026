@@ -1298,7 +1298,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     }
   </style>
 </head>
-<body class="theme-light">
+<body class="glove-mode theme-light">
 
   <header class="app-header">
     <div class="container header-inner">
@@ -1372,10 +1372,10 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         </div>
 
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-          <button id="btn-glove-mode" type="button" onclick="toggleGloveMode()" class="glove-btn">🧤 Režim pre rukavice: VYP</button>
+          <button id="btn-glove-mode" type="button" onclick="toggleGloveMode()" class="glove-btn active">🧤 Režim pre rukavice: ZAP</button>
           <span id="network-status-pill" class="offline-pill">
             <span class="offline-dot"></span>
-            <span id="network-status-text">Online / Offline · v8</span>
+            <span id="network-status-text">Online / Offline · v8.1</span>
           </span>
           <button type="button" onclick="openPinSettingsModal()" class="btn-ghost" style="padding:5px 10px; font-size:12px;">
             🔒 PIN zámok
@@ -1461,53 +1461,23 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                 <div id="phase1-location-widget" class="phase1-locator-box hidden">
                   <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
                     <span class="eyebrow" style="margin:0;">Fáza 1 · Výpočet vzdialenosti od sídla Divina (celé Slovensko)</span>
-                    <span id="phase1-geo-status" style="font-size:11px; font-weight:700; color:var(--text-muted);">Zadaná lokalita: ~0 km → Pásmo 1 (0–15 km)</span>
+                    <span id="phase1-geo-status" style="font-size:11px; font-weight:700; color:var(--text-muted);">Oščadnica: ~27 km → Pásmo 2 (15–30 km)</span>
                   </div>
 
                   <div style="display:flex; flex-wrap:wrap; gap:8px;">
                     <div class="autocomplete-wrap">
                       <input id="phase1-place-input" type="text" autocomplete="off" oninput="onPhase1PlaceTyping(this.value)" onfocus="onPhase1PlaceTyping(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault(); closePlaceAutocomplete(); lookupSlovakPlaceDistance();}" placeholder="Začnite písať obec/mesto (napr. Rosina, Hliník, Bytča, Poprad...)" class="form-input" style="width:100%; font-size:13px; padding:8px 11px;">
                       <div id="phase1-autocomplete-list" class="autocomplete-dropdown hidden">
-          <div class="autocomplete-item" onclick="selectAutocompletePlace('Divina', 0)">
-            <strong>Divina</strong>
-            <span style="color:var(--text-muted); font-size:11px;">~0 km (offline)</span>
-          </div>
-        
-          <div class="autocomplete-item" onclick="selectAutocompletePlace('Divinka', 4)">
-            <strong>Divinka</strong>
-            <span style="color:var(--text-muted); font-size:11px;">~4 km (offline)</span>
-          </div>
-        
-          <div class="autocomplete-item" onclick="selectAutocompletePlace('Žilina', 10)">
-            <strong>Žilina</strong>
-            <span style="color:var(--text-muted); font-size:11px;">~10 km (offline)</span>
-          </div>
-        
-          <div class="autocomplete-item" onclick="selectAutocompletePlace('Rosina', 13)">
-            <strong>Rosina</strong>
-            <span style="color:var(--text-muted); font-size:11px;">~13 km (offline)</span>
-          </div>
-        
-          <div class="autocomplete-item" onclick="selectAutocompletePlace('Brodno', 9)">
-            <strong>Brodno</strong>
-            <span style="color:var(--text-muted); font-size:11px;">~9 km (offline)</span>
-          </div>
-        
-          <div class="autocomplete-item" onclick="selectAutocompletePlace('Považský Chlmec', 8)">
-            <strong>Považský Chlmec</strong>
-            <span style="color:var(--text-muted); font-size:11px;">~8 km (offline)</span>
-          </div>
-        
-          <div class="autocomplete-item" onclick="selectAutocompletePlace('Kysucké Nové Mesto', 16)">
-            <strong>Kysucké Nové Mesto</strong>
-            <span style="color:var(--text-muted); font-size:11px;">~16 km (offline)</span>
-          </div>
-        
-          <div class="autocomplete-item" onclick="selectAutocompletePlace('Bytča', 18)">
-            <strong>Bytča</strong>
-            <span style="color:var(--text-muted); font-size:11px;">~18 km (offline)</span>
-          </div>
-        </div>
+              <div class="autocomplete-item" onclick="selectAutocompletePlace('Oščadnica', 27)">
+                <strong>Oščadnica, okres Čadca</strong>
+                <span style="color:#B81D24; font-size:11px; font-weight:700;">~27 km</span>
+              </div>
+            
+              <div class="autocomplete-item" onclick="selectAutocompletePlace('Oščadnica', 29)">
+                <strong>Oščadnica, okres Čadca</strong>
+                <span style="color:#B81D24; font-size:11px; font-weight:700;">~29 km</span>
+              </div>
+            </div>
                     </div>
                     <button type="button" onclick="closePlaceAutocomplete(); lookupSlovakPlaceDistance();" class="btn-primary" style="width:auto; padding:8px 14px; font-size:12px;">
                       Vypočítať pásmo
@@ -1650,7 +1620,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                 <span class="eyebrow" style="color:#059669; margin:0;">Interný prehľad marže a zisku (nezobrazuje sa klientovi)</span>
                 <button type="button" onclick="toggleProfitPanel()" style="border:none; background:transparent; color:#059669; font-size:11px; font-weight:800; cursor:pointer;">Zobraziť / skryť</button>
               </div>
-              <div id="profit-panel-body" class="" style="display:flex; flex-direction:column; gap:8px;">
+              <div id="profit-panel-body" class="hidden" style="display:flex; flex-direction:column; gap:8px;">
                 <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px;">
                   <div>
                     <label class="form-label" style="font-size:10px;">PHM / Doprava (€)</label>
@@ -1665,7 +1635,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                     <input id="cost-labor-input" type="number" min="0" step="1" value="0" oninput="renderTotalsOnly()" class="form-input" style="padding:6px 8px; font-size:12px;">
                   </div>
                 </div>
-                <div id="profit-summary-line" style="font-size:12px; font-weight:800; color:#065F46; display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; padding-top:6px; border-top:1px dashed #A7F3D0;"><span>Náklady spolu: 36,00 €</span><span style="color:#B81D24;">Čistý zisk (bez DPH): -36,00 € (0 %)</span></div>
+                <div id="profit-summary-line" style="font-size:12px; font-weight:800; color:#065F46; display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; padding-top:6px; border-top:1px dashed #A7F3D0;"><span>Náklady spolu: 25,00 €</span><span style="color:#B81D24;">Čistý zisk (bez DPH): -25,00 € (0 %)</span></div>
               </div>
             </div>
 
@@ -1723,15 +1693,15 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               </div>
               <div style="display:flex; justify-content:space-between; font-size:12px;">
                 <span>Odhad výkopu (búranie, zemné práce, dlažba):</span>
-                <strong id="roi-excavation-cost">3650,00 €</strong>
+                <strong id="roi-excavation-cost">2900,00 €</strong>
               </div>
               <div style="display:flex; justify-content:space-between; font-size:12px; margin-top:2px;">
                 <span>Vaša bezvýkopová sanácia:</span>
-                <strong id="roi-trenchless-cost">1990,00 €</strong>
+                <strong id="roi-trenchless-cost">2519,99 €</strong>
               </div>
               <div style="margin-top:8px; padding-top:8px; border-top:1px dashed #10B981; display:flex; justify-content:space-between; align-items:center;">
                 <span style="font-size:12px; font-weight:800;">Odhadovaná úspora klienta:</span>
-                <strong id="roi-savings-amount" style="font-size:17px; font-weight:900;">1660,00 €</strong>
+                <strong id="roi-savings-amount" style="font-size:17px; font-weight:900;">380,01 €</strong>
               </div>
               <div style="font-size:11px; margin-top:4px; opacity:0.9;">+ ušetrené 2–3 dni bez rozkopaného dvora a ťažkej techniky.</div>
             </div>
@@ -1763,7 +1733,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               <div id="summary-final-total" class="total-amount">0,00 €</div>
               <div class="total-mirror">
                 <span id="summary-vat-mirror">S DPH (23 %): 0,00 € · DPH: 0,00 €</span>
-                <span id="summary-duration-pill" class="duration-pill hidden">⏱ Odhad: 2,5 – 3 hod.</span>
+                <span id="summary-duration-pill" class="duration-pill hidden">⏱ Odhad: 8 – 8,5 hod.</span>
               </div>
             </div>
 
@@ -1804,11 +1774,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               <span style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.08em; color:#FCA5A5;">Cenová kalkulácia a protokol zásahu</span>
               <h2 style="margin:4px 0 0 0; font-size:24px; font-weight:800; font-style:italic;">ProfiPotrubie</h2>
               <p style="margin:4px 0 0 0; font-size:12px; color:#CBD5E1;">Lokalizácia, čistenie a renovácia potrubí · +421 948 857 557 · www.profipotrubie.sk</p>
-              <div id="client-banner-status-pill" class="banner-status-pill">⏱ Odhadované trvanie: 2,5 – 3 hod.</div>
+              <div id="client-banner-status-pill" class="banner-status-pill">⏱ Odhadované trvanie: 8 – 8,5 hod.</div>
             </div>
             <div style="text-align:right;">
-              <span id="client-view-mode-badge" style="display:inline-block; padding:5px 12px; border-radius:999px; font-size:12px; font-weight:800; background:#B81D24; color:#FFFFFF;">B2C · Ceny vrátane DPH</span>
-              <div id="client-view-date" style="font-size:12px; color:#CBD5E1; margin-top:6px;">Dátum: 2026-12-31</div>
+              <span id="client-view-mode-badge" style="display:inline-block; padding:5px 12px; border-radius:999px; font-size:12px; font-weight:800; background:#B81D24; color:#FFFFFF;">B2B · Ceny bez DPH</span>
+              <div id="client-view-date" style="font-size:12px; color:#CBD5E1; margin-top:6px;">Dátum: 2026-12-24</div>
               <div id="client-banner-prot-info" style="font-size:11px; color:#FDE68A; font-weight:800; margin-top:4px;">Č. protokolu: PP-2026-002</div>
             </div>
           </div>
@@ -1819,7 +1789,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         <div class="card-pad" style="display:flex; flex-direction:column; gap:18px;">
           <div class="print-avoid">
             <div class="label-tiny" style="margin-bottom:8px;">Rozpis navrhovaných prác a technológie</div>
-            <div id="client-view-items" style="border:1px solid var(--border-main); border-radius:12px; overflow:hidden;"><div style="display:flex;justify-content:space-between;padding:11px 14px;border-bottom:1px solid var(--border-main);"><div><div style="font-size:13px;font-weight:700;">🚗 Výjazd – Pásmo 1 (0 – 15 km)</div><div style="font-size:11px;color:var(--text-muted);">Lokálny výjazd (0 – 15 km)</div></div><strong style="color:#B81D24;">30,00 €</strong></div><div style="display:flex;justify-content:space-between;padding:11px 14px;border-bottom:1px solid var(--border-main);"><div><div style="font-size:13px;font-weight:700;">📹 Kamera AMJet R22 (DN 40 – 100)</div><div style="font-size:11px;color:var(--text-muted);">12 bm · zľava 50 % k čisteniu</div></div><strong style="color:#B81D24;">53,00 €</strong></div><div style="display:flex;justify-content:space-between;padding:11px 14px;border-bottom:1px solid var(--border-main);"><div><div style="font-size:13px;font-weight:700;">🌀 Struna / špirála (DN 40 – 50) – umývadlo, vaňa, sprcha</div><div style="font-size:11px;color:var(--text-muted);">Sťažené · 12 bm (+2)</div></div><strong style="color:#B81D24;">144,00 €</strong></div><div style="display:flex;justify-content:space-between;padding:11px 14px;border-bottom:1px solid var(--border-main);"><div><div style="font-size:13px;font-weight:700;">💧 Malý vysokotlakový bubon (DN 40 – 75)</div><div style="font-size:11px;color:var(--text-muted);">Štandard · 10 bm</div></div><strong style="color:#B81D24;">105,00 €</strong></div><div style="display:flex;justify-content:space-between;padding:11px 14px;border-bottom:1px solid var(--border-main);"><div><div style="font-size:13px;font-weight:700;">➕ Demontáž a montáž sifónu</div><div style="font-size:11px;color:var(--text-muted);">Zapečený / zložitý sifón</div></div><strong style="color:#B81D24;">20,00 €</strong></div></div>
+            <div id="client-view-items" style="border:1px solid var(--border-main); border-radius:12px; overflow:hidden;"><div style="display:flex;justify-content:space-between;padding:11px 14px;border-bottom:1px solid var(--border-main);"><div><div style="font-size:13px;font-weight:700;">🚗 Výjazd – Pásmo 2 (15 – 30 km)</div><div style="font-size:11px;color:var(--text-muted);">Regionálny výjazd B2B (15 – 30 km)</div></div><strong style="color:#B81D24;">55,00 €</strong></div><div style="display:flex;justify-content:space-between;padding:11px 14px;border-bottom:1px solid var(--border-main);"><div><div style="font-size:13px;font-weight:700;">🚗 Výjazd – Pásmo 2 (15 – 30 km)</div><div style="font-size:11px;color:var(--text-muted);">Regionálny výjazd B2B (15 – 30 km)</div></div><strong style="color:#B81D24;">55,00 €</strong></div><div style="display:flex;justify-content:space-between;padding:11px 14px;border-bottom:1px solid var(--border-main);"><div><div style="font-size:13px;font-weight:700;">🔧 Servisné a manipulačné práce (2 technici)</div><div style="font-size:11px;color:var(--text-muted);">1 hod. × 95,00 €</div></div><strong style="color:#B81D24;">95,00 €</strong></div><div style="display:flex;justify-content:space-between;padding:11px 14px;border-bottom:1px solid var(--border-main);"><div><div style="font-size:13px;font-weight:700;">🔧 Servisné a manipulačné práce (1 technik)</div><div style="font-size:11px;color:var(--text-muted);">2,5 hod. × 55,00 €</div></div><strong style="color:#B81D24;">137,50 €</strong></div><div style="display:flex;justify-content:space-between;padding:11px 14px;border-bottom:1px solid var(--border-main);"><div><div style="font-size:13px;font-weight:700;">📹 Kamera Wopson (DN 110 – 200)</div><div style="font-size:11px;color:var(--text-muted);">12 bm · zľava 50 % k čisteniu</div></div><strong style="color:#B81D24;">77,50 €</strong></div><div style="display:flex;justify-content:space-between;padding:11px 14px;border-bottom:1px solid var(--border-main);"><div><div style="font-size:13px;font-weight:700;">📹 Kamera Wopson (DN 110 – 200)</div><div style="font-size:11px;color:var(--text-muted);">10 bm · zľava 50 % k čisteniu</div></div><strong style="color:#B81D24;">70,00 €</strong></div><div style="display:flex;justify-content:space-between;padding:11px 14px;border-bottom:1px solid var(--border-main);"><div><div style="font-size:13px;font-weight:700;">⚙️ Frézovanie Picote (DN 110 – 150) – stúpačky / zvody</div><div style="font-size:11px;color:var(--text-muted);">Sťažené · 13 bm (+3)</div></div><strong style="color:#B81D24;">412,50 €</strong></div><div style="display:flex;justify-content:space-between;padding:11px 14px;border-bottom:1px solid var(--border-main);"><div><div style="font-size:13px;font-weight:700;">⚙️ Frézovanie Picote (DN 110 – 150) – stúpačky / zvody</div><div style="font-size:11px;color:var(--text-muted);">Sťažené · 10 bm</div></div><strong style="color:#B81D24;">360,00 €</strong></div><div style="display:flex;justify-content:space-between;padding:11px 14px;border-bottom:1px solid var(--border-main);"><div><div style="font-size:13px;font-weight:700;">💧 Vysokotlakové čistenie (DN 110 – 150)</div><div style="font-size:11px;color:var(--text-muted);">Sťažené · 14 bm (+4)</div></div><strong style="color:#B81D24;">294,00 €</strong></div><div style="display:flex;justify-content:space-between;padding:11px 14px;border-bottom:1px solid var(--border-main);"><div><div style="font-size:13px;font-weight:700;">💧 Vysokotlakové čistenie (DN 150 – 250)</div><div style="font-size:11px;color:var(--text-muted);">Štandard · 12 bm (+2)</div></div><strong style="color:#B81D24;">278,00 €</strong></div><div style="display:flex;justify-content:space-between;padding:11px 14px;border-bottom:1px solid var(--border-main);"><div><div style="font-size:13px;font-weight:700;">🛠️ Inverzný rukáv CIPP (DN 150 – 200)</div><div style="font-size:11px;color:var(--text-muted);">5 bm</div></div><strong style="color:#B81D24;">1160,00 €</strong></div><div style="display:flex;justify-content:space-between;padding:11px 14px;border-bottom:1px solid var(--border-main);"><div><div style="font-size:13px;font-weight:700;">➕ Demontáž a montáž sifónu</div><div style="font-size:11px;color:var(--text-muted);">Zapečený / zložitý sifón (B2B)</div></div><strong style="color:#B81D24;">25,00 €</strong></div><div style="display:flex;justify-content:space-between;padding:11px 14px;border-bottom:1px solid var(--border-main);"><div><div style="font-size:13px;font-weight:700;">➕ Demontáž a spätná montáž WC misy</div><div style="font-size:11px;color:var(--text-muted);">Prístup cez WC hrdlo (B2B)</div></div><strong style="color:#B81D24;">50,00 €</strong></div></div>
           </div>
 
           <div class="pp-subbox print-avoid" style="display:flex; flex-direction:column; gap:10px;">
@@ -1840,9 +1810,9 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           <div class="pp-subbox print-avoid">
             <span class="eyebrow" style="margin-bottom:8px;">Porovnanie 3 možností pre klienta / správcu (Good / Better / Best)</span>
             <div id="client-gbb-grid" class="cards-3">
-        <div class="pp-subbox"><strong>1. Základ (Good)</strong><div style="font-size:11px;color:var(--text-muted);margin:4px 0;">Uvoľnenie zátky (10 bm)</div><div style="font-size:18px;font-weight:800;">130,00 €</div></div>
-        <div class="pp-subbox" style="border:2px solid #B81D24;"><strong style="color:#B81D24;">2. Picote (Better ★)</strong><div style="font-size:11px;color:var(--text-muted);margin:4px 0;">100 % priemer steny rúry (10 bm)</div><div style="font-size:18px;font-weight:800;color:#B81D24;">220,00 €</div></div>
-        <div class="pp-subbox"><strong>3. Komplet (Best)</strong><div style="font-size:11px;color:var(--text-muted);margin:4px 0;">Picote + Kamera (-50 %) + záznam</div><div style="font-size:18px;font-weight:800;">285,00 €</div></div>
+        <div class="pp-subbox"><strong>1. Základ (Good)</strong><div style="font-size:11px;color:var(--text-muted);margin:4px 0;">Uvoľnenie zátky (10 bm)</div><div style="font-size:18px;font-weight:800;">429,46 €</div></div>
+        <div class="pp-subbox" style="border:2px solid #B81D24;"><strong style="color:#B81D24;">2. Picote (Better ★)</strong><div style="font-size:11px;color:var(--text-muted);margin:4px 0;">100 % priemer steny rúry (10 bm)</div><div style="font-size:18px;font-weight:800;color:#B81D24;">569,29 €</div></div>
+        <div class="pp-subbox"><strong>3. Komplet (Best)</strong><div style="font-size:11px;color:var(--text-muted);margin:4px 0;">Picote + Kamera (-50 %) + záznam</div><div style="font-size:18px;font-weight:800;">709,11 €</div></div>
       </div>
           </div>
 
@@ -1851,7 +1821,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             Týmto potvrdzujeme, že zásah bol vykonaný z dôvodu náhleho havarijného stavu / poruchy kanalizačného potrubia s bezprostredným rizikom škody na majetku. Presná príčina a rozsah zásahu sú zaznamenané v tomto protokole.
           </div>
 
-          <div id="client-warranty-card" class="warranty-card hidden print-avoid">
+          <div id="client-warranty-card" class="warranty-card print-avoid">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px;">
               <div>
                 <div style="font-size:11px; font-weight:900; text-transform:uppercase; letter-spacing:0.08em;">★ ZÁRUČNÝ CERTIFIKÁT / PASSPORT POTRUBIA</div>
@@ -1860,20 +1830,20 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               <span style="padding:4px 10px; border-radius:8px; background:#D97706; color:#FFF; font-size:11px; font-weight:800;">Záruka: 10 rokov</span>
             </div>
             <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:10px; margin-top:12px; font-size:12px;">
-              <div><strong>Platnosť záruky do:</strong><br><span id="warranty-valid-until"></span></div>
+              <div><strong>Platnosť záruky do:</strong><br><span id="warranty-valid-until">25. 12. 2036</span></div>
               <div><strong>Životnosť rukávu CIPP/Packer:</strong><br>min. 50 rokov (EN standard)</div>
-              <div><strong>Odporúčaná kontrola:</strong><br><span id="warranty-next-check"></span></div>
+              <div><strong>Odporúčaná kontrola:</strong><br><span id="warranty-next-check">25. 6. 2027</span></div>
             </div>
           </div>
 
-          <div id="client-view-adjustments-box" class="pp-subbox print-avoid" style="font-size:13px;"><div style="display:flex;justify-content:space-between;"><span>Medzisúčet:</span><strong>352,00 €</strong></div><div style="display:flex;justify-content:space-between;color:#059669;font-weight:700;"><span>Balíková zľava (-15 %):</span><strong>-15,75 €</strong></div></div>
+          <div id="client-view-adjustments-box" class="pp-subbox print-avoid" style="font-size:13px;"><div style="display:flex;justify-content:space-between;"><span>Medzisúčet:</span><strong>3069,50 €</strong></div><div style="display:flex;justify-content:space-between;color:#059669;font-weight:700;"><span>Balíková zľava (-15 %):</span><strong>-139,80 €</strong></div><div style="display:flex;justify-content:space-between;color:#059669;font-weight:700;"><span>Ročná servisná zmluva (-15 %):</span><strong>-1032,72 €</strong></div></div>
 
           <div class="total-box print-avoid" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
             <div>
-              <div id="client-view-tax-label" style="font-size:11px; font-weight:800; text-transform:uppercase; color:#FEE2E2;">CELKOVÁ ORIENTAČNÁ CENA S DPH (23 %)</div>
+              <div id="client-view-tax-label" style="font-size:11px; font-weight:800; text-transform:uppercase; color:#FEE2E2;">CELKOVÁ ORIENTAČNÁ CENA BEZ DPH</div>
               <p style="margin:4px 0 0 0; font-size:12px; color:#FEE2E2;">V cene je zahrnutá vstupná diagnostika, kontrola odtoku a čisté odovzdanie pracoviska.</p>
             </div>
-            <div id="client-view-total" style="font-size:32px; font-weight:800;">336,25 €</div>
+            <div id="client-view-total" style="font-size:32px; font-weight:800;">5852,08 €</div>
           </div>
 
           <button type="button" onclick="scrollToSignatures()" class="no-print btn-approve-client">
@@ -1890,7 +1860,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               <button type="button" onclick="toggleIbanEditor()" class="no-print btn-ghost" style="padding:5px 10px; font-size:11px;">Nastaviť IBAN / príjemcu</button>
             </div>
 
-            <div id="iban-editor-box" class="no-print" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:8px; padding:10px; border-radius:10px; background:var(--bg-surface); border:1px solid var(--border-main);">
+            <div id="iban-editor-box" class="no-print hidden" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:8px; padding:10px; border-radius:10px; background:var(--bg-surface); border:1px solid var(--border-main);">
               <div>
                 <label class="form-label" style="font-size:10px;">IBAN účtu (SK...)</label>
                 <input id="qr-iban-input" type="text" placeholder="SK00 0000 0000 0000 0000 0000" oninput="savePaymentSettings()" class="form-input" style="font-size:12px; padding:7px 9px;">
@@ -1902,11 +1872,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             </div>
 
             <div style="display:flex; align-items:center; flex-wrap:wrap; gap:16px;">
-              <div id="payment-qr-box" style="background:#FFFFFF; padding:8px; border-radius:12px; border:1px solid var(--border-strong); display:inline-flex; align-items:center; justify-content:center; min-width:140px; min-height:140px;"><div style="width:124px;height:124px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;color:#64748B;">Zadajte IBAN pre QR</div></div>
+              <div id="payment-qr-box" style="background:#FFFFFF; padding:8px; border-radius:12px; border:1px solid var(--border-strong); display:inline-flex; align-items:center; justify-content:center; min-width:140px; min-height:140px;"><img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&amp;data=BCD%0A002%0A1%0ASCT%0A%0AProfiPotrubie%0ASK%0AEUR5852.08%0A%0A%0AVS%3A2026001" width="140" height="140" alt="SEPA QR" style="display:block;border-radius:6px;"></div>
               <div style="flex:1; min-width:210px; font-size:12px; color:var(--text-muted); line-height:1.6;">
                 <div><strong>Príjemca:</strong> <span id="qr-display-recipient">ProfiPotrubie</span></div>
-                <div><strong>IBAN:</strong> <span id="qr-display-iban" style="font-family:monospace; font-weight:700; color:var(--text-main);">Nastavte váš IBAN vpravo hore</span></div>
-                <div><strong>Suma na úhradu:</strong> <strong id="qr-display-amount" style="color:#B81D24; font-size:14px;">336,25 €</strong></div>
+                <div><strong>IBAN:</strong> <span id="qr-display-iban" style="font-family:monospace; font-weight:700; color:var(--text-main);">SK</span></div>
+                <div><strong>Suma na úhradu:</strong> <strong id="qr-display-amount" style="color:#B81D24; font-size:14px;">5852,08 €</strong></div>
                 <div><strong>Variabilný symbol:</strong> <span id="qr-display-ref">2026001</span></div>
                 <div style="font-size:11px; margin-top:4px;">Naskenujte QR kód vo vašej bankovej aplikácii (EPC / SEPA platba).</div>
               </div>
@@ -1965,11 +1935,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         <rect x="70" y="62" width="560" height="18" rx="9" fill="#CBD5E1" stroke="#475569" stroke-width="2"></rect>
         <line x1="90" y1="71" x2="610" y2="71" stroke="#64748B" stroke-width="1.5" stroke-dasharray="8 6"></line>
         <circle cx="70" cy="71" r="10" fill="#0F172A"></circle><circle cx="630" cy="71" r="10" fill="#0F172A"></circle>
-        <line x1="322.9032258064516" y1="30" x2="322.9032258064516" y2="62" stroke="#B81D24" stroke-width="2.5" stroke-dasharray="3 2"></line>
-        <circle cx="322.9032258064516" cy="71" r="10" fill="#B81D24" stroke="#FFFFFF" stroke-width="2.5"></circle>
-        <text x="322.9032258064516" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#B81D24">Nános tuku /dvwed korene (DN 110) (7 m)</text>
-        <text x="70" y="106" text-anchor="start" font-size="11" font-weight="700" fill="currentColor">0 m · Revízny otvor / WewfC</text>
-        <text x="630" y="106" text-anchor="end" font-size="11" font-weight="700" fill="currentColor">15,5 m · Uliwewečná šachta</text>
+        <line x1="443.3333333333333" y1="30" x2="443.3333333333333" y2="62" stroke="#B81D24" stroke-width="2.5" stroke-dasharray="3 2"></line>
+        <circle cx="443.3333333333333" cy="71" r="10" fill="#B81D24" stroke="#FFFFFF" stroke-width="2.5"></circle>
+        <text x="443.3333333333333" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#B81D24">Nános tuefku / korene (DN 110) (10 m)</text>
+        <text x="70" y="106" text-anchor="start" font-size="11" font-weight="700" fill="currentColor">0 m · Revízny otvofer / WC</text>
+        <text x="630" y="106" text-anchor="end" font-size="11" font-weight="700" fill="currentColor">15 m · Uefličná šachta</text>
       </svg></div>
             </div>
 
@@ -2003,7 +1973,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               </div>
 
               <div class="sat-canvas-wrap">
-                <canvas id="sat-canvas" width="900" height="460" class="sat-canvas" data-ready="1" style="touch-action: none;"></canvas>
+                <canvas id="sat-canvas" width="900" height="460" class="sat-canvas" style="touch-action: none;" data-sat-bound="1"></canvas>
               </div>
               <div style="font-size:11px; color:var(--text-muted);">
                 Legenda: <strong style="color:#CA8A04;">—</strong> Trasa potrubia &nbsp;·&nbsp; <strong style="color:#CA8A04;">--</strong> Predpokladaná trasa &nbsp;·&nbsp; <strong style="color:#CA8A04;">→</strong> Smer odtoku &nbsp;·&nbsp; <strong style="color:#CA8A04;">◉</strong> Šachta / RO &nbsp;·&nbsp; <strong style="color:#DC2626;">!</strong> Porucha
@@ -2066,14 +2036,14 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                   <span class="label-tiny" style="margin:0;">Podpis zákazníka / objednávateľa</span>
                   <button type="button" onclick="clearSignaturePad('sig-client')" class="no-print" style="border:none; background:transparent; color:#B81D24; font-size:11px; font-weight:800; cursor:pointer;">Vymazať</button>
                 </div>
-                <div class="sig-pad-wrap"><canvas id="sig-client" class="sig-canvas" data-ready="1" width="382" height="120" style="touch-action: none;"></canvas></div>
+                <div class="sig-pad-wrap"><canvas id="sig-client" class="sig-canvas" style="touch-action: none;" data-sig-bound="1" width="382" height="120"></canvas></div>
               </div>
               <div>
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
                   <span class="label-tiny" style="margin:0;">Podpis technika ProfiPotrubie</span>
                   <button type="button" onclick="clearSignaturePad('sig-tech')" class="no-print" style="border:none; background:transparent; color:#B81D24; font-size:11px; font-weight:800; cursor:pointer;">Vymazať</button>
                 </div>
-                <div class="sig-pad-wrap"><canvas id="sig-tech" class="sig-canvas" data-ready="1" width="382" height="120" style="touch-action: none;"></canvas></div>
+                <div class="sig-pad-wrap"><canvas id="sig-tech" class="sig-canvas" style="touch-action: none;" data-sig-bound="1" width="382" height="120"></canvas></div>
               </div>
             </div>
           </div>
@@ -2201,7 +2171,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               <input id="tool-drop" type="number" min="0" step="0.5" value="20" oninput="calcSlopeAndResin()" class="form-input">
             </div>
           </div>
-          <div id="slope-result-box" class="pp-subbox"><div style="display:flex;justify-content:space-between;font-size:13px;"><span>Vypočítaný spád:</span><strong style="color:#059669;">1,79 % (OK)</strong></div><div style="display:flex;justify-content:space-between;font-size:13px;margin-top:4px;"><span>Celkový objem potrubia:</span><strong>212 l</strong></div></div>
+          <div id="slope-result-box" class="pp-subbox"><div style="display:flex;justify-content:space-between;font-size:13px;"><span>Vypočítaný spád:</span><strong style="color:#059669;">1,65 % (OK)</strong></div><div style="display:flex;justify-content:space-between;font-size:13px;margin-top:4px;"><span>Celkový objem potrubia:</span><strong>1445 l</strong></div></div>
         </div>
 
         <div class="pp-card card-pad" style="display:flex; flex-direction:column; gap:12px;">
@@ -2222,7 +2192,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               <input id="resin-len" type="number" min="0.5" step="0.5" value="1.5" oninput="calcSlopeAndResin()" class="form-input">
             </div>
           </div>
-          <div id="resin-result-box" class="resin-box"><div style="font-size:13px;font-weight:800;margin-bottom:4px;">Celková živica (A+B): <span style="color:#1D4ED8;">6,3 kg</span></div><div style="font-size:12px;">• Zložka A (živica): <strong>4,2 kg</strong> &nbsp;|&nbsp; • Zložka B (tužidlo): <strong>2,1 kg</strong></div></div>
+          <div id="resin-result-box" class="resin-box"><div style="font-size:13px;font-weight:800;margin-bottom:4px;">Celková živica (A+B): <span style="color:#1D4ED8;">42 kg</span></div><div style="font-size:12px;">• Zložka A (živica): <strong>28 kg</strong> &nbsp;|&nbsp; • Zložka B (tužidlo): <strong>14 kg</strong></div></div>
           <div style="font-size:11px; color:var(--text-muted);">* Uvedené hodnoty sú orientačné pre štandardný 2-zložkový epoxid (pomer 2:1). Vždy sa riaďte technickým listom výrobcu živice.</div>
         </div>
       </div>
@@ -2335,7 +2305,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   </main>
 
   <footer class="app-footer no-print">
-    ProfiPotrubie · Verzia aplikácie: <strong>APP v8 · Premium 2026</strong> · Offline cache: <code>profipotrubie-offline-2026-v8</code> · DPH: <strong>23 %</strong>
+    ProfiPotrubie · Verzia aplikácie: <strong>APP v8.1 · Premium 2026</strong> · Offline cache: <code>profipotrubie-offline-2026-v8-1</code> · DPH: <strong>23 %</strong>
   </footer>
 
   <!-- Modál: 3 varianty z ponuky -->
@@ -2351,24 +2321,24 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       <div class="pp-subbox" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:14px;">
         <label style="font-size:12px; font-weight:700;">Dĺžka úseku (bm):</label>
         <input id="compare-meters-input" type="number" min="1" step="1" value="10" oninput="renderCompareCards()" class="form-input" style="width:90px; padding:6px 10px;">
-        <span id="compare-context-hint" style="font-size:12px; font-weight:700; color:#B81D24;">B2C kuchyňa / drez / kúpeľňa (DN 40–75)</span>
+        <span id="compare-context-hint" style="font-size:12px; font-weight:700; color:#B81D24;">B2B hlavné trasy / stúpačky (DN 110–400)</span>
       </div>
       <div id="compare-cards-grid" class="cards-3">
         <div class="pp-subbox" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
-          <div><span class="eyebrow">1. Variant · Základný</span><div style="font-size:13px;font-weight:700;margin-top:6px;">Struna (10 bm) – rýchle uvoľnenie zátky</div></div>
-          <div><div style="font-size:22px;font-weight:800;color:var(--text-main);margin-bottom:8px;">130,00 €</div>
+          <div><span class="eyebrow">1. Variant · Základný</span><div style="font-size:13px;font-weight:700;margin-top:6px;">Vysokotlakové čistenie DN 110–150 (10 bm)</div></div>
+          <div><div style="font-size:22px;font-weight:800;color:var(--text-main);margin-bottom:8px;">469,41 €</div>
           <button type="button" onclick="applyCompareVariant(1)" class="btn-dark" style="width:100%;">Použiť tento variant</button></div>
         </div>
       
         <div class="pp-subbox" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;border:2px solid #B81D24;">
           <div><span class="eyebrow">2. Variant · Odporúčaný Picote</span><div style="font-size:13px;font-weight:700;margin-top:6px;">Frézovanie Picote (10 bm) – 100 % priemer</div></div>
-          <div><div style="font-size:22px;font-weight:800;color:#B81D24;margin-bottom:8px;">200,00 €</div>
+          <div><div style="font-size:22px;font-weight:800;color:#B81D24;margin-bottom:8px;">609,24 €</div>
           <button type="button" onclick="applyCompareVariant(2)" class="btn-primary" style="width:100%;">Použiť tento variant</button></div>
         </div>
       
         <div class="pp-subbox" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
           <div><span class="eyebrow">3. Variant · Kompletný + Kamera</span><div style="font-size:13px;font-weight:700;margin-top:6px;">Picote + Hydro (-15 %) + Kamera (-50 %)</div></div>
-          <div><div style="font-size:22px;font-weight:800;color:var(--text-main);margin-bottom:8px;">366,50 €</div>
+          <div><div style="font-size:22px;font-weight:800;color:var(--text-main);margin-bottom:8px;">1054,68 €</div>
           <button type="button" onclick="applyCompareVariant(3)" class="btn-dark" style="width:100%;">Použiť tento variant</button></div>
         </div>
       </div>
@@ -2431,8 +2401,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
   <script>
     const VAT_RATE = 0.23;
-    const APP_VERSION = 'v8';
-    const APP_CACHE_NAME = 'profipotrubie-offline-2026-v8';
+    const APP_VERSION = 'v8.1';
+    const APP_CACHE_NAME = 'profipotrubie-offline-2026-v8-1';
     const STORAGE_KEY = 'profipotrubie_cart_calculator_v6';
     const CUSTOM_CATALOG_KEY = 'profipotrubie_custom_catalog_v6';
     const MIN_CALLOUT_PRICES = { B2C: 130, B2B: 260 };
@@ -3460,32 +3430,56 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       });
     }
     function initSatelliteCanvas() {
-      const c = document.getElementById('sat-canvas'); if (!c || c.dataset.ready) return;
-      c.dataset.ready = '1'; c.style.touchAction = 'none';
+      const c = document.getElementById('sat-canvas');
+      if (!c) return;
+      c.style.touchAction = 'none';
+      if (c.dataset.satBound === '1') {
+        drawSatelliteCanvas();
+        return;
+      }
+      c.dataset.satBound = '1';
+
       const pos = (cx, cy) => {
         const r = c.getBoundingClientRect();
         if (!r.width || !r.height) return { x: 0, y: 0 };
-        return { x: (cx - r.left) * (c.width / r.width), y: (cy - r.top) * (c.height / r.height) };
+        return {
+          x: (cx - r.left) * (c.width / r.width),
+          y: (cy - r.top) * (c.height / r.height)
+        };
       };
+
       const startAt = (cx, cy) => {
         const p = pos(cx, cy);
         if (satTool === 'manhole' || satTool === 'defect') {
-          satShapes.push({ type: satTool, x: p.x, y: p.y, label: document.getElementById('sat-marker-label')?.value || '' });
+          satShapes.push({
+            type: satTool,
+            x: p.x,
+            y: p.y,
+            label: document.getElementById('sat-marker-label')?.value || (satTool === 'defect' ? 'Porucha' : 'Šachta / RO')
+          });
           drawSatelliteCanvas();
-        } else { satDragStart = p; satDragCurrent = p; }
+        } else {
+          satDragStart = p;
+          satDragCurrent = p;
+          drawSatelliteCanvas();
+        }
       };
+
       const moveAt = (cx, cy) => {
         if (!satDragStart) return;
         satDragCurrent = pos(cx, cy);
         drawSatelliteCanvas();
       };
+
       const endAt = (cx, cy) => {
         if (!satDragStart) return;
         const p = (cx !== undefined && cy !== undefined) ? pos(cx, cy) : (satDragCurrent || satDragStart);
         satShapes.push({ type: satTool, x1: satDragStart.x, y1: satDragStart.y, x2: p.x, y2: p.y });
-        satDragStart = null; satDragCurrent = null;
+        satDragStart = null;
+        satDragCurrent = null;
         drawSatelliteCanvas();
       };
+
       if (window.PointerEvent) {
         c.addEventListener('pointerdown', e => {
           if (e.cancelable) e.preventDefault();
@@ -3503,15 +3497,47 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           try { c.releasePointerCapture(e.pointerId); } catch (_) {}
           endAt(e.clientX, e.clientY);
         }, { passive: false });
-        c.addEventListener('pointercancel', () => { satDragStart = null; satDragCurrent = null; });
-      } else {
-        c.addEventListener('touchstart', e => { if (e.touches && e.touches[0]) { if (e.cancelable) e.preventDefault(); startAt(e.touches[0].clientX, e.touches[0].clientY); } }, { passive: false });
-        c.addEventListener('touchmove', e => { if (!satDragStart) return; if (e.touches && e.touches[0]) { if (e.cancelable) e.preventDefault(); moveAt(e.touches[0].clientX, e.touches[0].clientY); } }, { passive: false });
-        c.addEventListener('touchend', e => { if (!satDragStart) return; if (e.cancelable) e.preventDefault(); const t = e.changedTouches && e.changedTouches[0]; endAt(t ? t.clientX : undefined, t ? t.clientY : undefined); }, { passive: false });
-        c.addEventListener('mousedown', e => startAt(e.clientX, e.clientY));
-        c.addEventListener('mousemove', e => moveAt(e.clientX, e.clientY));
-        window.addEventListener('mouseup', e => endAt(e.clientX, e.clientY));
+        c.addEventListener('pointercancel', () => {
+          satDragStart = null;
+          satDragCurrent = null;
+          drawSatelliteCanvas();
+        });
       }
+
+      c.addEventListener('touchstart', e => {
+        if (window.PointerEvent) return;
+        if (e.touches && e.touches[0]) {
+          if (e.cancelable) e.preventDefault();
+          startAt(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: false });
+      c.addEventListener('touchmove', e => {
+        if (window.PointerEvent || !satDragStart) return;
+        if (e.touches && e.touches[0]) {
+          if (e.cancelable) e.preventDefault();
+          moveAt(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: false });
+      c.addEventListener('touchend', e => {
+        if (window.PointerEvent || !satDragStart) return;
+        if (e.cancelable) e.preventDefault();
+        const t = e.changedTouches && e.changedTouches[0];
+        endAt(t ? t.clientX : undefined, t ? t.clientY : undefined);
+      }, { passive: false });
+
+      c.addEventListener('mousedown', e => {
+        if (window.PointerEvent) return;
+        startAt(e.clientX, e.clientY);
+      });
+      c.addEventListener('mousemove', e => {
+        if (window.PointerEvent || !satDragStart) return;
+        moveAt(e.clientX, e.clientY);
+      });
+      window.addEventListener('mouseup', e => {
+        if (window.PointerEvent || !satDragStart) return;
+        endAt(e.clientX, e.clientY);
+      });
+
       drawSatelliteCanvas();
     }
 
@@ -3706,39 +3732,69 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     }
 
     function initSignaturePad(id) {
-      const c = document.getElementById(id); if (!c || c.dataset.ready) return;
-      c.dataset.ready = '1'; c.style.touchAction = 'none';
+      const c = document.getElementById(id);
+      if (!c) return;
+      c.style.touchAction = 'none';
       const ctx = c.getContext('2d');
-      let drawing = false, lastX = 0, lastY = 0;
+
       const syncSize = () => {
         const r = c.getBoundingClientRect();
-        if (r.width > 0 && r.height > 0 && (c.width !== Math.round(r.width) || c.height !== Math.round(r.height))) {
-          c.width = Math.round(r.width);
-          c.height = Math.round(r.height);
+        if (r.width <= 0 || r.height <= 0) return false;
+        const dpr = window.devicePixelRatio || 1;
+        const targetW = Math.round(r.width * dpr);
+        const targetH = Math.round(r.height * dpr);
+        if (c.width !== targetW || c.height !== targetH) {
+          c.width = targetW;
+          c.height = targetH;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         }
+        return true;
       };
+
       syncSize();
+      if (c.dataset.sigBound === '1') return;
+      c.dataset.sigBound = '1';
+
+      let drawing = false;
+      let lastX = 0;
+      let lastY = 0;
+
       const getPos = (cx, cy) => {
         syncSize();
         const r = c.getBoundingClientRect();
         if (!r.width || !r.height) return { x: 0, y: 0 };
-        return { x: (cx - r.left) * (c.width / r.width), y: (cy - r.top) * (c.height / r.height) };
+        return { x: cx - r.left, y: cy - r.top };
       };
+
       const start = (cx, cy) => {
+        if (!syncSize()) return;
         drawing = true;
         const p = getPos(cx, cy);
-        lastX = p.x; lastY = p.y;
+        lastX = p.x;
+        lastY = p.y;
         ctx.fillStyle = '#0F172A';
-        ctx.beginPath(); ctx.arc(p.x, p.y, 1.3, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 1.3, 0, Math.PI * 2);
+        ctx.fill();
       };
+
       const move = (cx, cy) => {
         if (!drawing) return;
         const p = getPos(cx, cy);
-        ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#0F172A';
-        ctx.beginPath(); ctx.moveTo(lastX, lastY); ctx.lineTo(p.x, p.y); ctx.stroke();
-        lastX = p.x; lastY = p.y;
+        ctx.lineWidth = 2.4;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.strokeStyle = '#0F172A';
+        ctx.beginPath();
+        ctx.moveTo(lastX, lastY);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+        lastX = p.x;
+        lastY = p.y;
       };
+
       const end = () => { drawing = false; };
+
       if (window.PointerEvent) {
         c.addEventListener('pointerdown', e => {
           if (e.cancelable) e.preventDefault();
@@ -3756,16 +3812,48 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           end();
         }, { passive: false });
         c.addEventListener('pointercancel', end);
-      } else {
-        c.addEventListener('touchstart', e => { if (e.touches && e.touches[0]) { if (e.cancelable) e.preventDefault(); start(e.touches[0].clientX, e.touches[0].clientY); } }, { passive: false });
-        c.addEventListener('touchmove', e => { if (!drawing) return; if (e.touches && e.touches[0]) { if (e.cancelable) e.preventDefault(); move(e.touches[0].clientX, e.touches[0].clientY); } }, { passive: false });
-        c.addEventListener('touchend', end);
-        c.addEventListener('mousedown', e => start(e.clientX, e.clientY));
-        c.addEventListener('mousemove', e => move(e.clientX, e.clientY));
-        window.addEventListener('mouseup', end);
       }
+
+      c.addEventListener('touchstart', e => {
+        if (window.PointerEvent) return;
+        if (e.touches && e.touches[0]) {
+          if (e.cancelable) e.preventDefault();
+          start(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: false });
+      c.addEventListener('touchmove', e => {
+        if (window.PointerEvent || !drawing) return;
+        if (e.touches && e.touches[0]) {
+          if (e.cancelable) e.preventDefault();
+          move(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: false });
+      c.addEventListener('touchend', () => {
+        if (window.PointerEvent) return;
+        end();
+      });
+      c.addEventListener('mousedown', e => {
+        if (window.PointerEvent) return;
+        start(e.clientX, e.clientY);
+      });
+      c.addEventListener('mousemove', e => {
+        if (window.PointerEvent || !drawing) return;
+        move(e.clientX, e.clientY);
+      });
+      window.addEventListener('mouseup', () => {
+        if (window.PointerEvent) return;
+        end();
+      });
     }
-    function clearSignaturePad(id) { const c = document.getElementById(id); if (c) c.getContext('2d').clearRect(0, 0, c.width, c.height); }
+    function clearSignaturePad(id) {
+      const c = document.getElementById(id);
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, c.width, c.height);
+      ctx.restore();
+    }
 
     function updateClientField(f, v) { appState[f] = v; saveState(); renderTotalsOnly(); if (appState.tab === 'client') renderClientView(); }
 
@@ -3891,7 +3979,13 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       });
       if (tab === 'client') {
         renderClientView();
-        setTimeout(() => { initSignaturePad('sig-client'); initSignaturePad('sig-tech'); initSatelliteCanvas(); }, 80);
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            initSignaturePad('sig-client');
+            initSignaturePad('sig-tech');
+            initSatelliteCanvas();
+          }, 50);
+        });
       }
       if (tab === 'tools') calcSlopeAndResin();
       saveState();
@@ -3926,6 +4020,18 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
     window.addEventListener('online', updateNetworkBadge);
     window.addEventListener('offline', updateNetworkBadge);
+    window.addEventListener('resize', () => {
+      if (appState.tab === 'client') {
+        initSignaturePad('sig-client');
+        initSignaturePad('sig-tech');
+        initSatelliteCanvas();
+      }
+    });
+    document.addEventListener('DOMContentLoaded', () => {
+      initSatelliteCanvas();
+      initSignaturePad('sig-client');
+      initSignaturePad('sig-tech');
+    });
     document.addEventListener('click', e => { if (!e.target.closest('.autocomplete-wrap')) closePlaceAutocomplete(); });
 
     (function init() {
